@@ -5,7 +5,7 @@ Rendered evidence: TRUE for layout, viewport and accessible-name checks (headles
 
 ## Scope and coverage
 
-- Surfaces: all 46 PHP entry pages under `public/`, grouped as public (homepage, tracking, result), customer (register/login), officer (login, dashboard, registration, lists, search, reports, office/personnel/customer management, password), courier (login, list, edit, delivery, history).
+- Surfaces: all 36 PHP entry pages under `public/` (44 PHP files including include-only components), grouped as public (homepage, tracking, result), customer (register/login), officer (login, dashboard, registration, lists, search, reports, office/personnel/customer management, password), courier (login, list, edit, delivery, history).
 - States covered: populated and error/not-found (tracking), default form state, denial redirects (via the 41 browser journeys). Empty list states and server-error states were inspected in source only.
 - Viewports: 320, 390, 768, 1280, 1440, 1920 (the harness's six widths). Themes: one theme exists; none was invented.
 - Frameworks applied: Heuristics H1-H10, WCAG 2.2 AA criteria in the overlay, Shneiderman SHR-1..7, Fitts/Hick (Laws of UX), Laws of UI 1-7, Gestalt GT-1..6, Norman NRM-1..6, IA-1..6, GP-1..5, TOG-1..8.
@@ -16,7 +16,7 @@ Status after implementation (2026-12-16). Measurements from `scripts/ui-measure.
 
 Final measurement (2026-12-16, `ui-final-v110-polish`): **30 routes x 6 widths (320/390/768/1280/1440/1920) = 180 combinations, 180 measured**, covering public, officer, courier and customer roles. The harness is now a gate: it exits non-zero on any unmeasured combination, overflow, unnamed control, non-exempt target under 24px, text or non-text contrast failure, focus-ring contrast failure, keyboard failure or fixture failure (verified in both directions: exit 2 against an unreachable server, exit 0 only when clean). Aggregated: **0 failures in every category**. Contrast fixtures 7/7. Focus ring (two-colour black+yellow) measured on navy navigation 8.84:1, black header 13.89:1, white panel 21:1. The keyboard pass found the skip link first, landing on the main landmark with its start in view.
 
-Coverage reconciliation: `public/` holds 46 PHP entry pages plus include-only files. 30 route-role scenarios are measured (5 public, 21 officer, 3 courier, 1 customer): several URL paths are deliberately tested under different roles, so the count is scenarios, not distinct paths. Excluded, with reasons in the harness `excluded` list: the POST-only dispatcher, the 7 success/confirmation pages (reached in the browser journeys; the shared shell is measured through `successParcel.php`), the unreferenced 2018 template, and include-only components. Earlier figures are superseded: "115/115" was 23 routes x 5 widths; then 162 (27 routes), 174 (29 routes).
+Coverage reconciliation: `public/` holds 36 PHP entry pages plus 8 include-only files (44 PHP files). 30 route-role scenarios are measured (5 public, 21 officer, 3 courier, 1 customer): several URL paths are deliberately tested under different roles, so the count is scenarios, not distinct paths. Excluded, with reasons in the harness `excluded` list: the POST-only dispatcher, the 7 success/confirmation pages (reached in the browser journeys; the shared shell is measured through `successParcel.php`), the unreferenced 2018 template, and include-only components. Earlier figures are superseded: "115/115" was 23 routes x 5 widths; then 162 (27 routes), 174 (29 routes).
 
 Known limits: screen-reader output (4.1.3), real touch interaction and real-user testing remain UNMEASURED; the text-contrast pass covers every rendered text node's computed style but cannot see text painted by background images (none are used behind text).
 
@@ -28,13 +28,13 @@ An independent reviewer agent inspected the branch. Its first report described a
 
 | Finding | Severity | Resolution |
 |---|---|---|
-| Duplicate `id="cp-main"` on pages including the shared header | High | FIXED: one target, provided by the header as a real `<main>` landmark |
+| Duplicate `id="cp-main"` on pages including the shared header | High | FIXED then CORRECTED: the header briefly provided `<main>`, but the parser closed it at the table-cell boundary and the landmark was empty on list pages. Now each page owns exactly one `<main id="cp-main">` around its content (verified in the rendered DOM on 11 pages) |
 | No main landmark on legacy pages (td-based target) | High | FIXED: header opens `<main id="cp-main">`, pages close it; the overview page's own wrapper is a div |
 | `table.cp-table` used by zero pages | High | FIXED: the office list now uses `.cp-table` inside `.cp-table-wrap`, with `<th>`, `<caption>` and an empty state |
 | 9 pages titled with the 2018 generic title | High | FIXED: each has a descriptive title |
 | Courier nav reduced versus the old header | Medium | FIXED: couriers see List/update and Add |
 | Meta charset ISO-8859-1 while output is UTF-8 | Medium | FIXED: all pages declare UTF-8 |
-| Focus ring 2.33:1 on white | Medium | FIXED: `--cp-focus` is now #b85a00 (4.67:1) |
+| Focus ring 2.33:1 on white | Medium | FIXED: two-colour indicator (black + yellow): 21:1 on white, 8.84:1 on navy, 13.89:1 on black |
 | Homepage kept 2018 marketing copy and logos | Low | FIXED: tracking is the hero; promo text and logos removed; attribution line added |
 | Unused components (`cp-btn`, `cp-fieldset`, `cp-alert-info`) | Low | FIXED: removed; `cp-alert-success` and `cp-visually-hidden` are now used |
 | Misleading unused Office select on staff login | Medium | FIXED: removed (the auth functions never read it) |
@@ -52,7 +52,7 @@ The reviewer inspected the pre-fix tree; each finding below was re-checked again
 | Masking failed open: a one-token name or comma-less address was shown whole | High | FIXED: masking always redacts (`lib3.php`); unit-tested with one-token, empty and padded inputs |
 | Coverage not honest (searchParcelCourier, successParcel, trackParcelResult missing; wrong counts) | High | FIXED: search-results and success-page routes added (29 routes now); the exclusion list states 7 success pages; the audit text was corrected |
 | Staff nav rendered to anonymous visitors | Medium | FIXED: nav renders only with a session; anonymous visitors see Staff login and Home |
-| No h1/h2 on list and edit pages | Medium | FIXED: each page's existing title text is now an h1; the parcel form groups are h2 |
+| No h1/h2 on list and edit pages | Medium | FIXED (completed in the final pass): each page now has an h1; the originally reported set was only partly changed at that time, and the final reviewer found 8 pages still heading-less, now fixed |
 | `<main>` never closed on addParcelCourier/addParcelOffice | Medium | FIXED: both pages close it (and their body) |
 | Harness did not fail on fixture failure or login failure | Medium | FIXED: both abort the run |
 | Keyboard check did not verify the skip target | Medium | FIXED: it now asserts focus lands on the main landmark; final run: onMain true on every tested page |
@@ -63,6 +63,20 @@ The reviewer inspected the pre-fix tree; each finding below was re-checked again
 | Narrowed A3 assertion | Low | JUSTIFIED and strengthened: the assertion now also checks the sender's full name and address; the city word alone is not PII because history office names contain it |
 
 Rendered results after these fixes: 29 routes x 6 widths = 174/174 measured, 0 overflow, 0 unnamed controls, 0 targets under 24px, 0 text-contrast failures, 0 control-boundary contrast failures, 0 clipped elements; contrast fixtures 7/7; journeys 41/41; static 29/29; auth 25/25.
+
+## Third independent review (final pass, 2026-12-16)
+
+No Critical or High findings. The reviewer confirmed in the rendered DOM: exactly one non-empty `<main id="cp-main">` per page holding the real content with the skip link targeting it; skip activation landing on main; courier navigation exposing only List/update and Add with the officer-only guard holding; the two-colour focus indicator at 21:1 (white), 13.89:1 (black) and 8.84:1 (navy); the harness gate exiting non-zero on defects; no logic regressions in the PHP diff; and 0 overflow at 320/1920.
+
+| Finding | Severity | Resolution |
+|---|---|---|
+| `contrastManual` cases counted but not gated | Medium | FIXED: any text over an unverifiable backdrop now fails the run (re-run: 180/180, PASS, none present) |
+| Focus check passed vacuously on an empty element list | Low | FIXED: `ok.length > 0` required |
+| Border colour measured even with `border-style: none` | Low | FIXED: only a drawn border counts |
+| Percentage alpha parsed as a channel value | Low | FIXED: alpha normalised from 0-100% or 0-255 |
+| 8 pages had no heading inside main | Low | FIXED: an h1 added to each |
+| Documentation contradictions (`--cp-focus` value, "3px outline", 200% resize "not run", 46 vs 44 PHP files, missing 1920 width, header-provided main) | Medium/Low | FIXED: each corrected above |
+| `pShipComments` no longer public | Accepted | Data-minimisation decision: comments can carry staff-authored text; the value stays visible to signed-in staff |
 
 | ID | Rule | Framework | Surface / state | Observation | Evidence | Severity | Confidence | Disposition |
 |---|---|---|---|---|---|---|---|---|
@@ -106,13 +120,13 @@ Rendered results after these fixes: 29 routes x 6 widths = 174/174 measured, 0 o
 | 1.3.1 Info and Relationships | A | source + rendered | key forms now have `label for`; tables remain semantic; table-based layout remains on untouched pages (limitation) |
 | 1.4.1 Use of Color | A | source | PASS: states carry words |
 | 1.4.3 Contrast | AA | rendered (sampled) | sampled minimum 9.4:1; exhaustive check open |
-| 1.4.4 Resize Text | AA | source | viewport meta added; 200% not run (open) |
+| 1.4.4 Resize Text | AA | rendered | 0 overflow with text-only doubling and at 640px (200% zoom) on 5 representative pages; full route sweep open |
 | 1.4.10 Reflow | AA | rendered | PASS at 320px: 0px overflow on measured pages |
 | 2.1.1 Keyboard | A | rendered (tab pass) | PASS on measured pages |
 | 2.4.1 Bypass Blocks | A | rendered | PASS: skip link is the first focusable element |
 | 2.4.2 Page Titled | A | source | PASS |
 | 2.4.3 Focus Order | A | rendered (tab pass) | order follows the visual order on measured pages |
-| 2.4.7 Focus Visible | AA | rendered | PASS: 3px outline on every focused control |
+| 2.4.7 Focus Visible | AA | rendered | PASS: two-colour focus indicator on every focused control (>= 8.84:1 on measured surfaces) |
 | 2.5.8 Target Size | AA | rendered | PASS on measured pages after the fix (>= 24px) |
 | 3.1.1 Language of Page | A | source | PASS: `lang="en"` everywhere |
 | 3.3.1 Error Identification | A | source | PARTIAL (plain-language messages, not field-linked) |

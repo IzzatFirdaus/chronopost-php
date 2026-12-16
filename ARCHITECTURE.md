@@ -34,7 +34,7 @@ MariaDB (isolated dev instance, 127.0.0.1:3307) chronopost_dev
 
 ### 1.2 Application entry points
 
-- Web entry points: every page in `public/` (46 PHP files). `public/index.php` is the homepage.
+- Web entry points: every page in `public/` (36 PHP entry pages; 44 PHP files including the 8 include-only components). `public/index.php` is the homepage.
 - Form targets: `public/processParcel.php` for all writes.
 - Operational entry points: `scripts/Start-Chronopost.ps1`, `scripts/Stop-Chronopost.ps1` (PowerShell), `scripts/router.php` (server router).
 - CLI entry points: `tests/static-checks.php`, `tests/auth-checks.php`, `scripts/r10-journeys.js` (Node + Playwright).

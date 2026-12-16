@@ -80,7 +80,7 @@ Statuses (In Transit, Landed, Delivered, Completed, Picked Up) are words first; 
 
 ## Responsive behaviour
 
-Breakpoints: 768px (stack two-column layouts), 480px (single column, compact header). Required widths: 320, 390, 768, 1280, 1440. Images scale (`max-width: 100%`); the header banner does not force overflow.
+Breakpoints: 768px (stack two-column layouts), 480px (single column, compact header). Required widths (the harness measures all six): 320, 390, 768, 1280, 1440, 1920. Images scale (`max-width: 100%`); the header banner does not force overflow.
 
 ## Accessibility requirements
 
