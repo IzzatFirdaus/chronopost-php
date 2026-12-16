@@ -50,6 +50,8 @@ const ROUTES = [
   { role: 'officer', path: '/userProfile.php', name: 'customer-profile-list' },
   { role: 'officer', path: '/userProfile2.php?id=1', name: 'customer-edit' },
   { role: 'officer', path: '/searchParcelEdit.php', name: 'search' },
+  { role: 'officer', path: '/searchParcelCourier.php?Consignment=CP2018DEMO01', name: 'search-results' },
+  { role: 'officer', path: '/successParcel.php', name: 'success-page' },
   { role: 'officer', path: '/reportParcel.php', name: 'report' },
   { role: 'officer', path: '/changeParcelPassword.php', name: 'password-change' },
   { role: 'courier', path: '/courierParcelList.php', name: 'courier-parcel-list' },
@@ -59,7 +61,7 @@ const ROUTES = [
 // Present as PHP entry points but deliberately not measured, with the reason.
 const EXCLUDED = [
   { path: 'processParcel.php', reason: 'POST-only dispatcher: no rendered surface; exercised by auth-checks and journeys' },
-  { path: '*Success.php / *AddSuccess.php (9 pages)', reason: 'confirmation screens shown after a redirect; reached in the 41 journeys, same shell as measured pages' },
+  { path: 'the 7 *Success.php confirmation pages', reason: 'shown after a redirect; reached in the 41 journeys; the same shell is measured via successParcel.php' },
   { path: 'courierParcelStatus.php', reason: 'unreferenced 2018 template kept for historical fidelity' },
   { path: 'headerParcel.php, headerUserParcel.php, lib*.php, dB.php, session.php, helper.php', reason: 'include-only components, not pages (router returns 404)' },
 ];
@@ -78,13 +80,12 @@ function contrastInternals() {
   const channel = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
   const luminance = c => 0.2126 * channel(c.r) + 0.7152 * channel(c.g) + 0.0722 * channel(c.b);
   const ratio = (a, b) => { const la = luminance(a), lb = luminance(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); };
-  const parse = str => { const m = (str.match(/[\d.]+/g) || [0, 0, 0]).map(Number); return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 }; };
-  const composite = (top, bottom) => ({
-    r: top.r * top.a + bottom.r * (1 - top.a),
-    g: top.g * top.a + bottom.g * (1 - top.a),
-    b: top.b * top.a + bottom.b * (1 - top.a),
-    a: 1,
-  });
+  const parse = str => {
+    if (!str || str === 'transparent') return { r: 0, g: 0, b: 0, a: 0 };
+    const m = (str.match(/[\d.]+/g) || [0, 0, 0]).map(Number);
+    return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 };
+  };
+  const composite = (top, bottom) => ({ r: top.r * top.a + bottom.r * (1 - top.a), g: top.g * top.a + bottom.g * (1 - top.a), b: top.b * top.a + bottom.b * (1 - top.a), a: 1 });
   return { luminance, ratio, parse, composite };
 }
 
@@ -126,18 +127,20 @@ function measureInPage() {
   const backdrop = el => {
     const layers = [];
     let needsManual = false;
-    let opacity = 1;
+    let inheritedOpacity = 1; // opacity compounds: each ancestor multiplies its descendants
     for (let n = el; n; n = n.parentElement) {
       const cs = getComputedStyle(n);
-      opacity *= parseFloat(cs.opacity);
+      inheritedOpacity *= parseFloat(cs.opacity);
       if (cs.backgroundImage && cs.backgroundImage !== 'none') needsManual = true;
       const c = parse(cs.backgroundColor);
-      if (c.a > 0) layers.push({ ...c, a: c.a * opacity });
+      if (c.a > 0) layers.push({ ...c, a: c.a * inheritedOpacity });
       if (c.a >= 1) break;
     }
     let bg = { r: 255, g: 255, b: 255, a: 1 }; // canvas
     for (let i = layers.length - 1; i >= 0; i--) bg = composite(layers[i], bg);
-    return { bg, needsManual, opacity };
+    // Element opacity groups are approximated, so any translucent ancestor is flagged.
+    if (inheritedOpacity < 1) needsManual = true;
+    return { bg, needsManual, opacity: inheritedOpacity };
   };
 
   const unnamed = [];
@@ -236,6 +239,10 @@ function measureInPage() {
 
 (async () => {
   const fixturesPass = runFixtures();
+  if (!fixturesPass) {
+    console.error('contrast fixtures failed: the measurement algorithm is not trustworthy, aborting');
+    process.exit(1);
+  }
   const browser = await chromium.launch(
     process.env.CHRONOPOST_CHROMIUM ? { executablePath: process.env.CHRONOPOST_CHROMIUM }
       : { channel: 'chrome' } // managed browser may be absent; the installed Chrome channel always exists
@@ -251,7 +258,8 @@ function measureInPage() {
     await page.fill('#txtpassword', pass);
     await Promise.all([page.waitForLoadState(), page.click('input[type=submit]')]);
     if (/login(Parcel|UserParcel)\.php/.test(page.url())) {
-      console.error('login failed for ' + role);
+      console.error('login failed for ' + role + '; aborting rather than measuring anonymous pages');
+      process.exit(1);
     }
     contexts[role] = ctx;
     await page.close();
@@ -291,8 +299,9 @@ function measureInPage() {
     const after = await page.evaluate(() => {
       const el = document.activeElement;
       const r = el ? el.getBoundingClientRect() : null;
-      // The target's start of content must be on screen; the element may be taller than the viewport.
-      return { target: (el.textContent || el.tagName || '').slice(0, 16), top: r ? Math.round(r.top) : null, startVisible: r ? r.top >= -2 && r.top < window.innerHeight : false };
+      // The skip link must land on the main landmark itself, with its start on screen.
+      const isMain = !!el && (el.matches('main, #cp-main') || !!el.closest('main'));
+      return { target: (el.textContent || el.tagName || '').slice(0, 16), top: r ? Math.round(r.top) : null, onMain: isMain, startVisible: r ? r.top >= -2 && r.top < window.innerHeight : false };
     });
     const seen = [];
     for (let i = 0; i < 8; i++) {

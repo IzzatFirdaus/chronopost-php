@@ -43,7 +43,8 @@ function record(step, ok, detail) {
   // shipment locations, not PII, so the assertion names the actual sensitive strings.)
   const valid = trackBody.includes('Ahmad ...') && !trackBody.includes('Ahmad Bin Ali')
     && !trackBody.includes('0121112222') && !trackBody.includes('ahmad@example.com')
-    && !trackBody.includes('No 3 Jalan Penerima, Putrajaya');
+    && !trackBody.includes('No 3 Jalan Penerima, Putrajaya')
+    && !trackBody.includes('Kedai Demo Sdn Bhd') && !trackBody.includes('Jalan Ampang 12, Kuala Lumpur');
   record('A3 valid tracking shows parcel with masked PII', valid);
   await shot('02-tracking-result');
 
