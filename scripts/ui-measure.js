@@ -83,8 +83,9 @@ function contrastInternals() {
   const ratio = (a, b) => { const la = luminance(a), lb = luminance(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); };
   const parse = str => {
     if (!str || str === 'transparent') return { r: 0, g: 0, b: 0, a: 0 };
-    const m = (str.match(/[\d.]+/g) || [0, 0, 0]).map(Number);
-    return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 };
+    const parts = (str.match(/[\d.]+%?/g) || ['0', '0', '0']).map(v => parseFloat(v));
+    const asUnit = v => Math.min(1, v > 1 ? v / 100 : v); // alpha given as 0-255-ish or as a percentage
+    return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? asUnit(parts[3]) : 1 };
   };
   const composite = (top, bottom) => ({ r: top.r * top.a + bottom.r * (1 - top.a), g: top.g * top.a + bottom.g * (1 - top.a), b: top.b * top.a + bottom.b * (1 - top.a), a: 1 });
   return { luminance, ratio, parse, composite };
@@ -202,7 +203,9 @@ function measureInPage() {
     if (r.width === 0 || r.height === 0) return;
     const cs = getComputedStyle(el);
     const fill = parse(cs.backgroundColor);
-    const border = parse(cs.borderTopColor);
+    // A border only bounds the control when it is actually drawn.
+    const hasBorder = cs.borderTopStyle !== 'none' && parseFloat(cs.borderTopWidth) > 0;
+    const border = hasBorder ? parse(cs.borderTopColor) : { r: 0, g: 0, b: 0, a: 0 };
     let surface = el.parentElement;
     while (surface && parse(getComputedStyle(surface).backgroundColor).a === 0) surface = surface.parentElement;
     const around = surface ? (function () { // backdrop of the parent, excluding the element itself
@@ -351,7 +354,7 @@ function measureInPage() {
       }));
     }
     const ok = seen.filter(Boolean);
-    keyboard.push({ page: p, firstFocus: first, skipTarget: after, focusVisible: ok.every(s => s.visible && s.inViewport), focusOutlined: ok.every(s => s.outline), focusRingContrast: ok.every(s => s.ringContrast >= 3), worstRingContrast: ok.length ? Math.round(Math.min(...ok.map(s => s.ringContrast)) * 100) / 100 : null });
+    keyboard.push({ page: p, firstFocus: first, skipTarget: after, focusVisible: ok.length > 0 && ok.every(s => s.visible && s.inViewport), focusOutlined: ok.length > 0 && ok.every(s => s.outline), focusRingContrast: ok.length > 0 && ok.every(s => s.ringContrast >= 3), worstRingContrast: ok.length ? Math.round(Math.min(...ok.map(s => s.ringContrast)) * 100) / 100 : null });
     await page.close();
     if (role === 'public') await ctx.close();
   }
@@ -457,6 +460,8 @@ function measureInPage() {
     const badTargets = r.smallTargets.filter(t => !t.exception);
     if (badTargets.length) failures.push(where + ': targets under 24px ' + JSON.stringify(badTargets));
     if (r.contrastFailures.length) failures.push(where + ': text contrast ' + JSON.stringify(r.contrastFailures));
+    // Text over an unverifiable backdrop (background image, opacity group) is not a pass.
+    if (r.contrastManual > 0) failures.push(where + ': ' + r.contrastManual + ' text nodes need manual contrast review (unverifiable backdrop)');
     if (r.controlContrastFails.length) failures.push(where + ': control contrast ' + JSON.stringify(r.controlContrastFails));
     if (r.clipped.length) failures.push(where + ': clipped content ' + JSON.stringify(r.clipped));
   }
