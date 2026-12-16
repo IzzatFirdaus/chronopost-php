@@ -8,16 +8,24 @@ function e($value) {
 }
 
 // Public tracking shows status, not identities: keep the first word/segment only.
+// Masking always redacts: it never returns the input unchanged, even when the
+// value has no space or comma to cut at.
 function maskName($name) {
 	$name = trim((string)$name);
 	$pos = strpos($name, ' ');
-	return $pos === false ? $name : substr($name, 0, $pos) . ' ...';
+	if ($pos !== false) {
+		return substr($name, 0, $pos) . ' ...';
+	}
+	return mb_substr($name, 0, 3, 'UTF-8') . '...';
 }
 
 function maskAddress($addr) {
 	$addr = trim((string)$addr);
 	$pos = strpos($addr, ',');
-	return $pos === false ? $addr : substr($addr, 0, $pos) . ', ...';
+	if ($pos !== false) {
+		return substr($addr, 0, $pos) . ', ...';
+	}
+	return mb_substr($addr, 0, 12, 'UTF-8') . '...';
 }
 
 // Staff login. Passwords are stored with password_hash() in track_officer.

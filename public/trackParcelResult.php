@@ -40,7 +40,7 @@ if ($parcel) {
 
 	<main id="cp-main" tabindex="-1" class="cp-main">
 <?php if ($parcel) {
-	extract($parcel);
+	extract($parcel, EXTR_SKIP);
 ?>
 		<h1 class="cp-title">Tracking result</h1>
 

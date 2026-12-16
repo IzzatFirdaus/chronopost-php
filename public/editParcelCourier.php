@@ -296,7 +296,7 @@ while ($data = dbFetchAssoc($result)) {
                         <tbody>
                         <tr>
                             <td colspan="3" bgcolor="#FFFFFF" align="right">
-                                <div class="Partext1" align="center"><strong>UPDATE STATUS </strong>
+                                <div class="Partext1" align="center"><h1 class="cp-title" style="margin:0;font-size:14px;">UPDATE STATUS </h1>
                                 </div>
                             </td>
                         </tr>

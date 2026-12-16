@@ -87,7 +87,7 @@ $result = dbQuery($sql);
                 </tr>
                 <tr>
                     <td class="LargeBlue" bgcolor="#FFFFFF" align="left">
-                        <div class="Partext1" align="center"><strong>Update Shipment</strong></div>
+                        <h1 class="cp-title" style="text-align:center;margin:0;">Update Shipment</h1>
                     </td>
                 </tr>
                 </tbody>

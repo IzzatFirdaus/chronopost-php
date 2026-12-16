@@ -497,4 +497,6 @@ function getSelected(opt)
 </table>
 </td>
   </tr>
+</main>
+</body>
 </html>

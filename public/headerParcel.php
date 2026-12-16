@@ -1,18 +1,24 @@
 <a href="#cp-main" class="cp-skip">Skip to main content</a>
 <div class="cp-shell-header">
 	<div class="cp-shell-bar">
-		<a href="<?php echo isset($_SESSION['courier_name']) ? 'courierParcelList.php' : 'admins.php'; ?>" class="cp-brand">
+		<a href="<?php echo isset($_SESSION['courier_name']) ? 'courierParcelList.php' : (isset($_SESSION['user_name']) ? 'admins.php' : 'index.php'); ?>" class="cp-brand">
 			<img src="images/trheader.jpg" alt="Chronopost">
 		</a>
 		<div class="cp-shell-account">
+			<?php if (isset($_SESSION['courier_name']) || isset($_SESSION['user_name'])): ?>
 			<span class="cp-shell-user"><?php
 				if (isset($_SESSION['courier_name'])) { echo htmlspecialchars($_SESSION['courier_name'], ENT_QUOTES, 'UTF-8') . ' (courier)'; }
-				elseif (isset($_SESSION['user_name'])) { echo htmlspecialchars($_SESSION['user_name'], ENT_QUOTES, 'UTF-8') . ' (officer)'; }
+				else { echo htmlspecialchars($_SESSION['user_name'], ENT_QUOTES, 'UTF-8') . ' (officer)'; }
 			?></span>
 			<a href="changeParcelPassword.php">Change password</a>
 			<a href="processParcel.php?action=logOut">Logout</a>
+			<?php else: ?>
+			<a href="loginParcel.php">Staff login</a>
+			<a href="index.php">Home</a>
+			<?php endif; ?>
 		</div>
 	</div>
+	<?php if (isset($_SESSION['courier_name']) || isset($_SESSION['user_name'])): ?>
 	<nav class="cp-nav" aria-label="Main">
 		<?php if (isset($_SESSION['courier_name'])): /* courier: workflow only */ ?>
 		<ul class="cp-nav-group" aria-label="Shipments">
@@ -45,5 +51,6 @@
 		</ul>
 		<?php endif; ?>
 	</nav>
+	<?php endif; ?>
 </div>
 <main id="cp-main" tabindex="-1">

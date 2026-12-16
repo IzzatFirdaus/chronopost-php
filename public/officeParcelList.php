@@ -85,7 +85,7 @@ function confirmDel(field,msg)
       <td class="LargeBlue" bgcolor="#FFFFFF" align="left">&nbsp;</td>
     </tr>
     <tr>
-      <td class="LargeBlue" bgcolor="#FFFFFF" align="left"><div class="Partext1" align="center"><strong>View All Office Details </strong></div></td>
+      <td class="LargeBlue" bgcolor="#FFFFFF" align="left"><h1 class="cp-title" style="text-align:center;margin:0;">View All Office Details</h1></td>
     </tr>
   </tbody>
   </table>

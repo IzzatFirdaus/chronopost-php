@@ -229,7 +229,7 @@ body {
   <?php echo csrfField(); ?>
   <table bgcolor="#EEEEEE" cellpadding="2" cellspacing="2" align="center" width="75%">
     <tbody><tr>
-      <td colspan="3" bgcolor="#FFFFFF" align="right"><div class="Partext1" align="center"><strong>UPDATE STATUS </strong>
+      <td colspan="3" bgcolor="#FFFFFF" align="right"><div class="Partext1" align="center"><h1 class="cp-title" style="margin:0;font-size:14px;">UPDATE STATUS </h1>
 </div></td>
     </tr>
 

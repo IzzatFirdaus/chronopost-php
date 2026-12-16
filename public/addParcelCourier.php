@@ -398,7 +398,7 @@ function getSelected(opt)
   <table border="0" align="center" width="100%">
     <tbody>
 	<tr>
-      <td class="Partext1" bgcolor="F9F5F5" align="center"><span class="headtext13">Add Shipment </span></td>
+      <td class="Partext1" bgcolor="F9F5F5" align="center"><h1 class="cp-title" style="margin:0;">Add Shipment</h1></td>
     </tr>
     
   </tbody>
@@ -424,7 +424,7 @@ function getSelected(opt)
         <td><table class="Partext1" cellpadding="2" cellspacing="2" align="center" width="100%">
           <tbody><tr>
             <td colspan="3" class="TrackMediumBlue" align="right"><div class="gentxt" align="right">
-                <div class="headtext13" align="left"><strong>Sender info: </strong></div>
+                <h2 class="cp-section" style="margin:0;">Sender info</h2>
             </div></td>
           </tr>
           <tr>
@@ -459,7 +459,7 @@ function getSelected(opt)
             <td>&nbsp;</td>
           </tr>
           <tr>
-            <td colspan="3" class="TrackMediumBlue" align="right"><div class="headtext13" align="left"><strong>Receiver info: </strong></div></td>
+            <td colspan="3" class="TrackMediumBlue" align="right"><h2 class="cp-section" style="margin:0;">Receiver info</h2></td>
           </tr>
           <tr>
             <td class="TrackMediumBlue" align="right"><label for="Receivername">Receiver Name:</label></td>
@@ -492,7 +492,7 @@ function getSelected(opt)
             <td>&nbsp;</td>
           </tr>
           <tr>
-            <td colspan="3" class="TrackMediumBlue" align="right"><div class="headtext13" align="left"><strong>Shipment Info: </strong></div></td>
+            <td colspan="3" class="TrackMediumBlue" align="right"><h2 class="cp-section" style="margin:0;">Shipment info</h2></td>
           </tr>
           <tr>
             <td class="TrackMediumBlue" align="right"><label for="ConsignmentNo">Tracking Number:</label></td>
@@ -612,4 +612,6 @@ function getSelected(opt)
 </table>
 </td>
   </tr>
+</main>
+</body>
 </html>
