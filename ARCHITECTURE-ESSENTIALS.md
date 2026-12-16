@@ -86,6 +86,8 @@ After any change:
 - `php tests/auth-checks.php` (25 checks)
 - browser journeys `node scripts/r10-journeys.js <evidence-dir>` when UI or routing changes (41 journeys, server running)
 
+UI/UX changes additionally follow `docs/ui-ux/design-policy.md`, and rendered measurements are taken with `node scripts/ui-measure.js <evidence-dir>`: no page may overflow horizontally at 320px, every control keeps a visible focus ring and a >= 24px target, and every audited form control keeps an accessible name. Findings and unmeasured items go in `docs/ui-ux/audit-report.md`; a rendered claim without a measurement is not a pass.
+
 ## Prohibited architectural changes
 
 - Adding a framework or ORM.

@@ -79,6 +79,17 @@ Under Apache or nginx the same guarantees require equivalent rules (the router i
 
 `session.php` starts one strict session per request; login calls `session_regenerate_id()`; logout (`processParcel.php` `logOut()`) clears `$_SESSION`, expires the cookie with matching path/domain/secure/httponly/samesite attributes, and calls `session_destroy()`.
 
+### 1.6.1 Presentation layer (v1.1.0)
+
+No architectural change: the pages remain server-rendered procedural PHP. The UI work is a CSS layer plus attribute fixes:
+
+- `public/css/ui.css` is loaded after the historical stylesheets (`mystyle.css`, `aalpha.css`) on every full page. It defines CSS custom-property tokens (colour, spacing, focus), a `:focus-visible` ring, 24×24 minimum targets, fluid images, a responsive rule set (tables shrink below the 900px design width; long words may break under 480px), and skip-link/visually-hidden utilities.
+- Every page declares `lang="en"` and a `width=device-width` viewport.
+- Form controls on the audited forms carry `<label for>` names.
+- Design decisions and their evidence live in `docs/ui-ux/` (`design-policy.md`, `audit-report.md`); the measurement script is `scripts/ui-measure.js`.
+
+The historical inline styles and layout tables remain. This is deliberate: the 2018 markup is the artifact, and the CSS layer modernises presentation without rewriting it.
+
 ### 1.7 CSRF protection
 
 - `csrfField()` (a hidden `csrf_token` input) is placed in every state-changing form.
