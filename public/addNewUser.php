@@ -8,11 +8,13 @@ $sql = "SELECT DISTINCT(userName)
 $result = dbQuery($sql);		
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
 <title>Customer</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
+<link href="css/ui.css" rel="stylesheet" type="text/css">
 <link href="css/style.css" rel="stylesheet" type="text/css">
 <style>
 
@@ -163,31 +165,31 @@ function MM_validateForm() { //v4.0
             </div></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right" width="138">Username: </td>
+            <td class="TrackMediumBlue" align="right" width="138"><label for="UserName">Username:</label> </td>
             <td width="13">&nbsp;</td>
             <td width="477">
 			<input name="UserName" type="TEXT" id="UserName" size="40"  maxlength="100">                
 			</td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Password: </td>
+            <td class="TrackMediumBlue" align="right"><label for="UserPass">Password:</label> </td>
             <td>&nbsp;</td>
             <td><input name="UserPass" id="UserPass" maxlength="20" size="40" type="password"></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Address: </td>
+            <td class="TrackMediumBlue" align="right"><label for="UserAdd">Address:</label> </td>
             <td>&nbsp;</td>
             <td><span class="REDLink">
               <textarea name="UserAdd" cols="27" rows="2" id="UserAdd"></textarea>
               </span></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Email: </td>
+            <td class="TrackMediumBlue" align="right"><label for="UserEmail">Email:</label> </td>
             <td>&nbsp;</td>
             <td><input name="UserEmail" id="UserEmail" maxlength="40" size="40" type="TEXT"></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Phone No.: </td>
+            <td class="TrackMediumBlue" align="right"><label for="UserPhone">Phone No.:</label> </td>
             <td>&nbsp;</td>
             <td><input name="UserPhone" id="UserPhone" maxlength="30" size="40" type="TEXT"></td>
           </tr>

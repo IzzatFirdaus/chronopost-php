@@ -1,6 +1,10 @@
 <?php 
 //session_start();
 ?>
+<?php
+//session_start();
+?>
+<a href="#cp-main" class="cp-skip">Skip to main content</a>
 <table border="0" cellpadding="0" cellspacing="0" align="center" width="900">
   <tbody>
   <tr>
@@ -47,3 +51,4 @@ if(isset($_SESSION['user_name'])) {
   </tr>
 </tbody>
 </table>
+<span id="cp-main" tabindex="-1"></span>

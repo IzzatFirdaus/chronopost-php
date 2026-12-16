@@ -13,12 +13,14 @@ $sql = "SELECT DISTINCT(userName)
 $result = dbQuery($sql);
 
 ?>
-<html>
+<html lang="en">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
 <title>Login</title>
 <link href="css/style.css" rel="stylesheet" type="text/css">
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
+<link href="css/ui.css" rel="stylesheet" type="text/css">
 <script>
 <!--
 function memloginvalidate()
@@ -41,6 +43,7 @@ function memloginvalidate()
 </script>
 </head>
 <body onLoad="document.form1.txtusername.focus();">
+<a href="#cp-main" class="cp-skip">Skip to main content</a>
 <table id="Outer" bgcolor="#FFFFFF" border="0" cellpadding="0" cellspacing="0" align="center" width="780">
   <tbody><tr>
     <td><table id="inner" border="0" cellpadding="3" cellspacing="3" height="500" align="center" width="96%">
@@ -105,13 +108,13 @@ function memloginvalidate()
 								</td>
                                 </tr>
                               <tr>
-                                <td width="115">&nbsp;&nbsp;&nbsp;&nbsp;<font style="font-size:12px;">User Name </font></td>
+                                <td width="115">&nbsp;&nbsp;&nbsp;&nbsp;<label for="txtusername" style="font-size:12px;">User Name</label></td>
                                 <td width="3">:</td>
                                 <td width="160">
 								<input name="txtusername" class="forminput" id="txtusername" maxlength="20" type="text"></td>
                               </tr>
                               <tr>
-                                <td>&nbsp;&nbsp;&nbsp;&nbsp;<font style="font-size:12px;">Password </font></td>
+                                <td>&nbsp;&nbsp;&nbsp;&nbsp;<label for="txtpassword" style="font-size:12px;">Password</label></td>
                                 <td>:</td>
                                 <td><input name="txtpassword" class="forminput" id="txtpassword" maxlength="20" type="password">
 								  <label style="font-size:11px;"><input type="checkbox" onclick="document.getElementById('txtpassword').type = this.checked ? 'text' : 'password';"> Show</label></td>
@@ -172,3 +175,4 @@ function memloginvalidate()
 </table>
 </body>
 </html>
+<span id="cp-main" tabindex="-1"></span>

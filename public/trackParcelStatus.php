@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <?php require_once __DIR__ . '/session.php'; ?>
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
 <title>Courier / Cargo Tracking Script in PHP - Ver 0.97</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
+<link href="css/ui.css" rel="stylesheet" type="text/css">
 
 <script>
 <!--
@@ -36,6 +38,7 @@ function MM_validateForm() { //v4.0
 </head>
 
 <body>
+<a href="#cp-main" class="cp-skip">Skip to main content</a>
 <table border="0" cellpadding="0" cellspacing="0" align="center" width="900">
   <tbody><tr>
     <td width="900">
@@ -90,6 +93,7 @@ function validate()
               <tr bgcolor="EFEFEF">
                 <td valign="top"><div align="center">
             <form action="trackParcelResult.php" method="post" name="form" id="form" >
+			      <label for="Consignment" class="cp-visually-hidden">Consignment number</label>
 			      <input name="Consignment" class="gentxt" id="Consignment" maxlength="50" type="text"> 
                   <input name="Submit" type="submit" class="gentxt" onClick="MM_validateForm('Consignment','','R');return document.MM_returnValue" value="Track now">
             </form>
@@ -126,3 +130,4 @@ function validate()
 </table>
 </body>
 </html>
+<span id="cp-main" tabindex="-1"></span>

@@ -17,12 +17,14 @@ $sql = "SELECT DISTINCT(officeName)
 $result = dbQuery($sql);
 
 ?>
-<html>
+<html lang="en">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
     <title>Login</title>
     <link href="css/style.css" rel="stylesheet" type="text/css">
     <link href="css/mystyle.css" rel="stylesheet" type="text/css">
+<link href="css/ui.css" rel="stylesheet" type="text/css">
     <script>
         <!--
         function memloginvalidate() {
@@ -42,6 +44,7 @@ $result = dbQuery($sql);
     </script>
 </head>
 <body onLoad="document.form1.txtusername.focus();">
+<a href="#cp-main" class="cp-skip">Skip to main content</a>
 <table id="Outer" bgcolor="#FFFFFF" border="0" cellpadding="0" cellspacing="0" align="center" width="780">
     <tbody>
     <tr>
@@ -139,8 +142,7 @@ $result = dbQuery($sql);
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td width="115">&nbsp;&nbsp;&nbsp;&nbsp;<font
-                                                                                                style="font-size:12px;">Username</font>
+                                                                                    <td width="115">&nbsp;&nbsp;&nbsp;&nbsp;<label for="txtusername" style="font-size:12px;">Username</label>
                                                                                     </td>
                                                                                     <td width="3">:</td>
                                                                                     <td width="160">
@@ -151,8 +153,7 @@ $result = dbQuery($sql);
                                                                                                type="text"></td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td>&nbsp;&nbsp;&nbsp;&nbsp;<font
-                                                                                                style="font-size:12px;">Password</font>
+                                                                                    <td>&nbsp;&nbsp;&nbsp;&nbsp;<label for="txtpassword" style="font-size:12px;">Password</label>
                                                                                     </td>
                                                                                     <td>:</td>
                                                                                     <td><input name="txtpassword"
@@ -163,12 +164,11 @@ $result = dbQuery($sql);
                                                                                         <label style="font-size:11px;"><input type="checkbox" onclick="document.getElementById('txtpassword').type = this.checked ? 'text' : 'password';"> Show</label></td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td>&nbsp;&nbsp;&nbsp;&nbsp;<font
-                                                                                                style="font-size:12px;">Office</font>
+                                                                                    <td>&nbsp;&nbsp;&nbsp;&nbsp;<label for="OfficeName" style="font-size:12px;">Office</label>
                                                                                     </td>
                                                                                     <td>:</td>
                                                                                     <td>
-                                                                                        <select name="OfficeName">
+                                                                                        <select name="OfficeName" id="OfficeName">
                                                                                             <?php
                                                                                             while ($data = dbFetchAssoc($result)) {
                                                                                                 ?>
@@ -257,3 +257,4 @@ $result = dbQuery($sql);
 </table>
 </body>
 </html>
+<span id="cp-main" tabindex="-1"></span>

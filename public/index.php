@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
 <title>Online Courier Software Script, Cargo Tracking Module in PHP, MySql</title>
 <meta name="description" content="A Simple Solution to enable Tracking in your Existing Website.">
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
 <link href="css/aalpha.css" rel="stylesheet" type="text/css">
+<link href="css/ui.css" rel="stylesheet" type="text/css">
 
 <style>
 <!--
@@ -15,6 +17,7 @@
 </head>
 
 <body>
+<a href="#cp-main" class="cp-skip">Skip to main content</a>
 <table border="0" cellpadding="0" cellspacing="0" align="center" width="900" style="padding-top:20px;">
   <tbody>
   <tr>
@@ -133,3 +136,4 @@ complex" </p></td>
 </table>
 </body>
 </html>
+<span id="cp-main" tabindex="-1"></span>
