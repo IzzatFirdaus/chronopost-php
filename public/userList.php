@@ -11,7 +11,7 @@ $result = dbQuery($sql);
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Chronopost - Customer List</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
 <link href="css/ui.css" rel="stylesheet" type="text/css">
@@ -139,5 +139,6 @@ function confirmDel(field,msg)
   </tr>
 </tbody>
 </table>
+</main>
 </body>
 </html>

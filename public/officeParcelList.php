@@ -11,7 +11,7 @@ $result = dbQuery($sql);
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Chronopost - Office List</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
 <link href="css/ui.css" rel="stylesheet" type="text/css">
@@ -96,49 +96,47 @@ function confirmDel(field,msg)
 	</td>
     </tr>
   </tbody></table>
-  <table class="blackbox" border="0" cellpadding="1" cellspacing="1" align="center" width="95%">
-    <tbody><tr class="BoldRED" bgcolor="#FFFFFF" style="height:20px;">
-      <td class="newtext" bgcolor="#EDEDED" width="20%">Office Name </td>
-      <td class="newtext" bgcolor="#EDEDED" width="20%">Address</td>
-	  <td class="newtext" bgcolor="#EDEDED" width="10%">City</td>
-      <td class="newtext" bgcolor="#EDEDED" width="15%">Phone Numner</td>
-      <td class="newtext" bgcolor="#EDEDED" width="20%">Office Timing</td>
-      <td class="newtext" bgcolor="#EDEDED" width="15%">Contact Person</td>
-    </tr>
+  <div class="cp-table-wrap">
+  <table class="cp-table">
+    <caption class="cp-visually-hidden">All office details</caption>
+    <thead><tr>
+      <th scope="col" style="width:20%">Office Name</th>
+      <th scope="col" style="width:20%">Address</th>
+      <th scope="col" style="width:10%">City</th>
+      <th scope="col" style="width:15%">Phone Number</th>
+      <th scope="col" style="width:20%">Office Timing</th>
+      <th scope="col" style="width:15%">Contact Person</th>
+    </tr></thead>
+    <tbody>
 	<?php
-	
+	$any = false;
 	while($data = dbFetchAssoc($result)){
-	extract($data);	
+	$any = true;
+	extract($data);
 	?>
-      <tr onMouseOver="this.bgColor='gold';" onMouseOut="this.bgColor='#FFFFFF';" bgcolor="#FFFFFF" style="height:20px;">
-	
-      <td class="gentxt"><?php echo e($officeName); ?></td>
-      <td class="gentxt"><?php echo e($pAdd); ?></td>
-      <td class="gentxt"><?php echo e($pCity); ?></td>
-      <td class="gentxt"><?php echo e($pContact); ?></td>
-      <td class="gentxt"><?php echo e($pOfficeTime); ?></td>
-	  <td class="gentxt"><?php echo e($pPersonContact); ?></td>
+      <tr>
+      <td><?php echo e($officeName); ?></td>
+      <td><?php echo e($pAdd); ?></td>
+      <td><?php echo e($pCity); ?></td>
+      <td><?php echo e($pContact); ?></td>
+      <td><?php echo e($pOfficeTime); ?></td>
+	  <td><?php echo e($pPersonContact); ?></td>
     </tr>
     <?php
 	}//while
+	if (!$any) {
+		echo '<tr><td colspan="6" class="cp-empty">No offices recorded yet. <a href="addParcelOffice.php">Add the first office</a>.</td></tr>';
+	}
 	?>
-	  </tbody>
-	  </table>
+	</tbody>
+  </table>
+  </div>
   <br>
 	
     </td>
   </tr>
-  <tr>
-    <td><table border="0" cellpadding="0" cellspacing="0" align="center" width="900">
-  <tbody><tr>
-    <td bgcolor="#2284d5" height="40" width="476">&nbsp;</td>
-    <td bgcolor="#2284d5" width="304"><div align="right"></div></td>
-  </tr>
 </tbody>
 </table>
-</td>
-  </tr>
-</tbody>
-</table>
+</main>
 </body>
 </html>

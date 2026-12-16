@@ -10,7 +10,7 @@ $rand2 = get_rand_id2(4);
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Chronopost - Add Shipment</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
 <link href="css/ui.css" rel="stylesheet" type="text/css">
@@ -413,16 +413,7 @@ function getSelected(opt)
 </tr>
 </tbody></table>
 </div>
-<table border="0" cellpadding="0" cellspacing="0" align="center" width="75%">
-  <tbody>
-  <tr>
-    <td width="18"><img src="images/boxtopleftcorner.gif" alt="" height="13" width="18"></td>
-    <td background="images/boxtopBG.gif" width="734"></td>
-    <td width="18"><img src="images/boxtoprightcorner.gif" alt="" height="13" width="18"></td>
-  </tr>
-  <tr>
-	<td background="images/boxleftBG.gif"></td>
-    <td><table border="0" cellpadding="0" cellspacing="0" align="center" width="98%">
+<div class="cp-panel cp-form-panel"><table border="0" cellpadding="0" cellspacing="0" align="center" width="98%">
       <tbody><tr>
         <td colspan="2" height="4"></td>
       </tr>
@@ -437,29 +428,29 @@ function getSelected(opt)
             </div></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right" width="138">Sender Name: </td>
+            <td class="TrackMediumBlue" align="right" width="138"><label for="Shippername">Sender Name:</label></td>
             <td>&nbsp;</td>
             <td>
-			<input name="Shippername"  maxlength="100" size="40" type="TEXT">
+			<input name="Shippername" id="Shippername" maxlength="100" size="40" type="TEXT">
                 </td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Phone: </td>
+            <td class="TrackMediumBlue" align="right"><label for="Shipperphone">Phone:</label></td>
             <td>&nbsp;</td>
             <td><input name="Shipperphone" id="Shipperphone" maxlength="13" size="40" type="TEXT"></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Address: </td>
+            <td class="TrackMediumBlue" align="right"><label for="Shipperaddress">Address:</label></td>
             <td>&nbsp;</td>
             <td><span class="REDLink">
               <textarea name="Shipperaddress" cols="27" rows="2" id="Shipperaddress"></textarea>
               </span></td>
           </tr>
 		<tr>
-            <td class="TrackMediumBlue" align="right" width="138">Sender Email: </td>
+            <td class="TrackMediumBlue" align="right" width="138"><label for="Shipperemail">Sender Email:</label></td>
             <td>&nbsp;</td>
             <td>
-			<input name="Shipperemail"  maxlength="100" size="40" type="TEXT">
+			<input name="Shipperemail" id="Shipperemail" maxlength="100" size="40" type="TEXT">
             </td>
           </tr>
           <tr>
@@ -471,28 +462,28 @@ function getSelected(opt)
             <td colspan="3" class="TrackMediumBlue" align="right"><div class="headtext13" align="left"><strong>Receiver info: </strong></div></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Receiver Name: </td>
+            <td class="TrackMediumBlue" align="right"><label for="Receivername">Receiver Name:</label></td>
             <td>&nbsp;</td>
             <td><input name="Receivername" id="Receivername" maxlength="100" size="40" type="TEXT">
                 <span class="REDLink">*</span></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Phone: </td>
+            <td class="TrackMediumBlue" align="right"><label for="Receiverphone">Phone:</label></td>
             <td>&nbsp;</td>
             <td><input name="Receiverphone" id="Receiverphone" maxlength="13" size="40" type="TEXT"></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Address: </td>
+            <td class="TrackMediumBlue" align="right"><label for="Receiveraddress">Address:</label></td>
             <td>&nbsp;</td>
             <td><span class="REDLink">
               <textarea name="Receiveraddress" cols="27" rows="2" id="Receiveraddress"></textarea>
               *</span></td>
           </tr>
 		<tr>
-            <td class="TrackMediumBlue" align="right" width="138">Receiver Email: </td>
+            <td class="TrackMediumBlue" align="right" width="138"><label for="Receiveremail">Receiver Email:</label></td>
             <td>&nbsp;</td>
             <td>
-			<input name="Receiveremail"  maxlength="100" size="40" type="TEXT">
+			<input name="Receiveremail" id="Receiveremail" maxlength="100" size="40" type="TEXT">
             </td>
           </tr>
           <tr>
@@ -504,13 +495,13 @@ function getSelected(opt)
             <td colspan="3" class="TrackMediumBlue" align="right"><div class="headtext13" align="left"><strong>Shipment Info: </strong></div></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Tracking Number: </td>
+            <td class="TrackMediumBlue" align="right"><label for="ConsignmentNo">Tracking Number:</label></td>
             <td width="13">&nbsp;</td>
             <td width="477"><input name="ConsignmentNo"  value="<?php echo strtoupper($rand); ?>" id="ConsignmentNo"  readonly="true" maxlength="13" size="40"  type="TEXT">
                 <span class="REDLink">*</span> </td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Type of Shipment: </td>
+            <td class="TrackMediumBlue" align="right"><label for="Shiptype">Type of Shipment:</label></td>
             <td>&nbsp;</td>
             <td><select id="Shiptype" name="Shiptype">
                 <option value="Documents" selected="selected">Documents</option>
@@ -520,23 +511,23 @@ function getSelected(opt)
 			</td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Weight: </td>
+            <td class="TrackMediumBlue" align="right"><label for="Weight">Weight:</label></td>
             <td>&nbsp;</td>
             <td><input id="Weight" size="10" maxlength="10" name="Weight">
               (kg)</td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Invoice no: </td>
+            <td class="TrackMediumBlue" align="right"><label for="Invoiceno">Invoice no:</label></td>
             <td>&nbsp;</td>
             <td><input name="Invoiceno" value="<?php echo strtoupper($rand2); ?>" maxlength="13" size="40"  type="TEXT" id="Invoiceno"></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Quantity: </td>
+            <td class="TrackMediumBlue" align="right"><label for="Qnty">Quantity:</label></td>
             <td>&nbsp;</td>
             <td><input name="Qnty" id="Qnty" maxlength="10" size="20" type="TEXT"></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Booking Mode: </td>
+            <td class="TrackMediumBlue" align="right"><label for="Bookingmode">Booking Mode:</label></td>
             <td>&nbsp;</td>
             <td><select name="Bookingmode" id="Bookingmode">
                 <option selected="selected" value="Paid">Paid</option>
@@ -545,12 +536,12 @@ function getSelected(opt)
             </select></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Total freight: </td>
+            <td class="TrackMediumBlue" align="right"><label for="Totalfreight">Total freight:</label></td>
             <td>&nbsp;</td>
             <td><input id="Totalfreight" size="10" maxlength="13" name="Totalfreight"></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Mode: </td>
+            <td class="TrackMediumBlue" align="right"><label for="Mode">Mode:</label></td>
             <td>&nbsp;</td>
             <td><select name="Mode" id="Mode">
                 <option selected="selected" value="Air">Air</option>
@@ -560,29 +551,29 @@ function getSelected(opt)
             </select></td>
           </tr>
            <tr>
-            <td class="TrackNormalBlue" align="right"><span class="TrackMediumBlue">Departure Time: </span></td>
+            <td class="TrackNormalBlue" align="right"><label for="Depttime" class="TrackMediumBlue">Departure Time:</label></td>
             <td>&nbsp;</td>
             <td><input name="Depttime" id="Depttime" maxlength="50" size="20" type="TEXT"></td>
           </tr>
           <tr>
-            <td class="TrackNormalBlue" align="right">Destination Office: </td>
+            <td class="TrackNormalBlue" align="right"><label for="Destination">Destination Office:</label></td>
             <td>&nbsp;</td>
             <td><input name="Destination" id="Destination" maxlength="50" size="40" type="TEXT">
                 <span class="REDLink">*</span> </td>
           </tr>
           <tr>
-            <td class="TrackNormalBlue" align="right">Pickup Date: </td>
+            <td class="TrackNormalBlue" align="right"><label for="Packupdate">Pickup Date:</label></td>
             <td>&nbsp;</td>
             <td><input name="Packupdate" id="Packupdate" readonly="True" style="cursor: text;" onClick="ds_sh(this);" maxlength="15" type="TEXT">
                 <span class="REDLink">*</span> </td>
           </tr>
           <tr>
-            <td class="TrackNormalBlue" align="right" valign="top">Pickup Time: </td>
+            <td class="TrackNormalBlue" align="right" valign="top"><label for="Pickuptime">Pickup Time:</label></td>
             <td>&nbsp;</td>
             <td><input name="Pickuptime" id="Pickuptime" maxlength="50" size="20" type="TEXT"></td>
           </tr>
           <tr>
-            <td class="TrackNormalBlue" align="right" valign="top">Status: </td>
+            <td class="TrackNormalBlue" align="right" valign="top"><label for="status">Status:</label></td>
             <td>&nbsp;</td>
             <td><select name="status" id="status">
 				<option selected="selected" value="Item Picked Up">Item Picked Up</option>
@@ -590,7 +581,7 @@ function getSelected(opt)
             </select></td>
           </tr>
           <tr>
-            <td class="TrackNormalBlue" align="right" valign="top">Comments: </td>
+            <td class="TrackNormalBlue" align="right" valign="top"><label for="Comments">Comments:</label></td>
             <td>&nbsp;</td>
             <td><textarea name="Comments" cols="40" rows="4" id="Comments"></textarea></td>
           </tr>
@@ -606,17 +597,7 @@ function getSelected(opt)
       </tr>
     </tbody>
 	</table>
-	</td>
-   <td background="images/boxrightBG.gif">
-	</td>
-  </tr>
-   <tr>
-    <td width="18"><img src="images/boxbtmleftcorner.gif" alt="" height="12" width="18"></td>
-    <td background="images/boxbtmBG.gif" width="734"></td>
-    <td width="18"><img src="images/boxbtmrightcorner.gif" alt="" height="12" width="18"></td>
-  </tr>
-</tbody>
-</table>
+	</div>
 <br>
 </form> 
 	</td>

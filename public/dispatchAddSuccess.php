@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<title>Courier / Cargo Tracking Script in PHP - Ver 0.97</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Chronopost - Courier Added</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
 <link href="css/ui.css" rel="stylesheet" type="text/css">
 </head>
@@ -44,7 +44,7 @@ function validate()
                 <td class="bottom" valign="middle">&nbsp;</td>
               </tr>
               <tr bgcolor="EFEFEF">
-                <td valign="top">Dispatch is Added Successfully. <a href="dispatchList.php">Click Here</a> To View all Dispatch List </td>
+                <td valign="top"><div class="cp-alert cp-alert-success" role="status">Dispatch is Added Successfully.  <a href="dispatchList.php">View the courier list</a> </div></td>
               </tr>
               <tr bgcolor="EFEFEF">
                 <td class="TrackNormalBlue" bgcolor="#FFFFFF" valign="top">&nbsp;</td>
@@ -75,5 +75,6 @@ function validate()
   </tr>
 </tbody>
 </table>
+</main>
 </body>
 </html>

@@ -19,7 +19,7 @@ extract($data);
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Chronopost - Customer Profile</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
 <link href="css/ui.css" rel="stylesheet" type="text/css">
@@ -239,11 +239,11 @@ body {
 
     <tr>
 
-      <td class="Partext1" bgcolor="#FFFFFF" align="right" width="16%">New Location:</td>
+      <td class="Partext1" bgcolor="#FFFFFF" align="right" width="16%"><label for="OfficeName">New Location:</label></td>
 
       <td colspan="2" class="Partext1" bgcolor="#FFFFFF">
 
-        <select name="OfficeName">
+        <select name="OfficeName" id="OfficeName">
 			<?php 
 			while($data = dbFetchAssoc($result_1)){
 			?>
@@ -256,10 +256,10 @@ body {
     </tr>
 
     <tr>
-      <td class="Partext1" bgcolor="#FFFFFF" align="right">New Status: </td>
+      <td class="Partext1" bgcolor="#FFFFFF" align="right"><label for="status">New Status:</label></td>
       <td class="Partext1" bgcolor="#FFFFFF" width="26%">
 
-<select name="status">
+<select name="status" id="status">
 <option value="In Transit">In Transit</option>
 
 <option value="Landed">Landed</option>
@@ -274,11 +274,11 @@ body {
 <br></td>
 
       <td class="Partext1" bgcolor="#FFFFFF" width="58%"><div align="center">
-	  <button type="submit" form="deliverForm" class="gentxt">Marked this shipment as to be <span class="style1">DELIVERED </span></button><span class="style1"></span></div></td>
+	  <button type="submit" form="deliverForm" class="gentxt">Marked this shipment as to be DELIVERED</button></div></td>
     </tr>
 
     <tr>
-      <td bgcolor="#FFFFFF" align="right"><span class="Partext1">Comments: </span></td>
+      <td bgcolor="#FFFFFF" align="right"><label for="comments" class="Partext1">Comments: </label></td>
 
       <td colspan="2" class="Partext1" bgcolor="#FFFFFF">
 	  <textarea name="comments" cols="40" rows="3" id="comments"></textarea></td>
@@ -325,6 +325,7 @@ body {
   </tr>
 </tbody>
 </table>
+</main>
 </body>
 </html>
 <?php } 
