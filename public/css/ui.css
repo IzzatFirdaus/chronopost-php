@@ -18,7 +18,8 @@
 	--cp-danger: #b3261e;
 	--cp-danger-bg: #fbeae9;
 	--cp-info-bg: #e8f2fb;
-	--cp-focus: #b85a00; /* orange identity kept; 4.67:1 on white (WCAG 1.4.11 needs 3:1) */
+	--cp-focus-inner: #000000; /* two-colour indicator: one ring always clears 3:1 */
+	--cp-focus-outer: #ffcc00; /* black: >=18:1 on light surfaces; yellow: 8.84:1 on navy, 13.89:1 on black */
 	--cp-space-1: 4px;
 	--cp-space-2: 8px;
 	--cp-space-3: 16px;
@@ -81,8 +82,12 @@ select:focus-visible,
 textarea:focus-visible,
 button:focus-visible,
 [tabindex]:focus-visible {
-	outline: 3px solid var(--cp-focus);
+	/* Two adjacent rings: the inner black clears 3:1 on every light surface,
+	   the outer yellow clears 3:1 on the navy navigation and the black header
+	   (WCAG 1.4.11, 2.4.7). No single-colour ring can do both. */
+	outline: 2px solid var(--cp-focus-inner);
 	outline-offset: 1px;
+	box-shadow: 0 0 0 5px var(--cp-focus-outer);
 }
 
 /* Fluid images; the width attribute stays as an intrinsic-size hint. */
