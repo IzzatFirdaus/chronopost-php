@@ -55,6 +55,7 @@ const ROUTES = [
   { role: 'officer', path: '/reportParcel.php', name: 'report' },
   { role: 'officer', path: '/changeParcelPassword.php', name: 'password-change' },
   { role: 'courier', path: '/courierParcelList.php', name: 'courier-parcel-list' },
+  { role: 'courier', path: '/addParcelCourier.php', name: 'courier-parcel-add' },
   { role: 'courier', path: '/editParcelCourier.php?cid=2', name: 'courier-parcel-edit' },
   { role: 'customer', path: '/trackParcelStatus.php', name: 'customer-track' },
 ];
@@ -147,9 +148,16 @@ function measureInPage() {
   document.querySelectorAll('input,select,textarea').forEach(el => {
     const type = (el.getAttribute('type') || '').toLowerCase();
     if (['hidden', 'submit', 'button', 'reset', 'image'].includes(type)) return;
-    const has = (el.id && document.querySelector('label[for="' + el.id + '"]'))
-      || el.closest('label') || el.getAttribute('aria-label') || el.getAttribute('aria-labelledby');
-    if (!has) unnamed.push((type || el.tagName.toLowerCase()) + ':' + (el.name || el.id || '?'));
+    // A name counts only when it carries meaningful text: an empty label is no label.
+    const label = el.id ? document.querySelector('label[for="' + el.id + '"]') : null;
+    const wrapped = el.closest('label');
+    const aria = (el.getAttribute('aria-label') || '').trim();
+    const labelledBy = el.getAttribute('aria-labelledby');
+    const refText = labelledBy ? labelledBy.split(/\s+/).map(id => { const t = document.getElementById(id); return t ? t.textContent.trim() : ''; }).join(' ').trim() : '';
+    const named = (label && label.textContent.trim() !== '')
+      || (wrapped && wrapped.textContent.trim() !== '')
+      || aria !== '' || refText !== '';
+    if (!named) unnamed.push((type || el.tagName.toLowerCase()) + ':' + (el.name || el.id || '?'));
   });
 
   const smallTargets = [];
@@ -249,6 +257,7 @@ function measureInPage() {
   ).catch(async () => chromium.launch()); // fall back to the managed browser when no Chrome channel is installed
 
   const report = [];
+  const manifest = []; // one entry per screenshot: file, page, path, role, viewport
   const contexts = {};
   for (const [role, [user, pass]] of Object.entries(ACCOUNTS)) {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -278,7 +287,11 @@ function measureInPage() {
       } else {
         const m = await page.evaluate(measureInPage);
         report.push({ route: route.name, role: route.role, path: route.path, width, status: 'measured', ...m });
-        if ([390, 1280].includes(width)) await page.screenshot({ path: path.join(OUT, route.name + '-' + width + '.png') });
+        if ([320, 390, 768, 1280, 1440, 1920].includes(width)) {
+          const shotName = route.name + '-' + width + '.png';
+          await page.screenshot({ path: path.join(OUT, shotName) });
+          manifest.push({ file: shotName, page: route.name, path: route.path, role: route.role, width });
+        }
       }
       await page.close();
       if (route.role === 'public') await ctx.close();
@@ -311,13 +324,88 @@ function measureInPage() {
         if (!el || el === document.body) return null;
         const r = el.getBoundingClientRect();
         const cs = getComputedStyle(el);
-        return { visible: r.width > 0 && r.height > 0, inViewport: r.top >= 0 && r.bottom <= window.innerHeight, outline: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0 };
+        // Focus-ring contrast: the ring colour against the element's surrounding surface
+        // must reach 3:1 (WCAG 1.4.11). Two-colour rings pass if either ring does.
+        const toRGB = str => { const m = (str.match(/[\d.]+/g) || [0, 0, 0]).map(Number); return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 }; };
+        const lum = c => { const f = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+        const ratio = (a, b) => { const la = lum(a), lb = lum(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); };
+        const surfaceOf = node => {
+          const layers = [];
+          for (let n = node; n; n = n.parentElement) {
+            const c = toRGB(getComputedStyle(n).backgroundColor);
+            if (c.a > 0) layers.push(c);
+            if (c.a >= 1) break;
+          }
+          let bg = { r: 255, g: 255, b: 255, a: 1 };
+          for (let i = layers.length - 1; i >= 0; i--) {
+            const t = layers[i];
+            bg = { r: t.r * t.a + bg.r * (1 - t.a), g: t.g * t.a + bg.g * (1 - t.a), b: t.b * t.a + bg.b * (1 - t.a), a: 1 };
+          }
+          return bg;
+        };
+        const surface = surfaceOf(el.parentElement || el);
+        const outline = cs.outlineColor && cs.outlineStyle !== 'none' ? ratio(toRGB(cs.outlineColor), surface) : 0;
+        const shadowMatch = (cs.boxShadow.match(/rgb\([^)]+\)/g) || []);
+        const shadow = shadowMatch.length ? Math.max(...shadowMatch.map(c => ratio(toRGB(c), surface))) : 0;
+        return { visible: r.width > 0 && r.height > 0, inViewport: r.top >= 0 && r.bottom <= window.innerHeight, outline: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0, ringContrast: Math.max(outline, shadow) };
       }));
     }
     const ok = seen.filter(Boolean);
-    keyboard.push({ page: p, firstFocus: first, skipTarget: after, focusVisible: ok.every(s => s.visible && s.inViewport), focusOutlined: ok.every(s => s.outline) });
+    keyboard.push({ page: p, firstFocus: first, skipTarget: after, focusVisible: ok.every(s => s.visible && s.inViewport), focusOutlined: ok.every(s => s.outline), focusRingContrast: ok.every(s => s.ringContrast >= 3), worstRingContrast: ok.length ? Math.round(Math.min(...ok.map(s => s.ringContrast)) * 100) / 100 : null });
     await page.close();
     if (role === 'public') await ctx.close();
+  }
+
+  // Focus-ring contrast on each surface class (WCAG 1.4.11 on the indicator).
+  const ringSurfaces = [];
+  {
+    const ctx = contexts.officer;
+    const page = await ctx.newPage();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(BASE + '/admins.php');
+    const probe = await page.evaluate(() => {
+      const toRGB = str => { const m = (str.match(/[\d.]+/g) || [0, 0, 0]).map(Number); return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 }; };
+      const lum = c => { const f = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+      const ratio = (a, b) => { const la = lum(a), lb = lum(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); };
+      const surfaceOf = node => {
+        const layers = [];
+        for (let n = node; n; n = n.parentElement) { const c = toRGB(getComputedStyle(n).backgroundColor); if (c.a > 0) layers.push(c); if (c.a >= 1) break; }
+        let bg = { r: 255, g: 255, b: 255, a: 1 };
+        for (let i = layers.length - 1; i >= 0; i--) { const t = layers[i]; bg = { r: t.r * t.a + bg.r * (1 - t.a), g: t.g * t.a + bg.g * (1 - t.a), b: t.b * t.a + bg.b * (1 - t.a), a: 1 }; }
+        return bg;
+      };
+      const ringOf = el => {
+        const cs = getComputedStyle(el);
+        const surface = surfaceOf(el.parentElement || el);
+        const outline = cs.outlineStyle !== 'none' ? ratio(toRGB(cs.outlineColor), surface) : 0;
+        const shadows = (cs.boxShadow.match(/rgb\([^)]+\)/g) || []).map(c => ratio(toRGB(c), surface));
+        return { best: Math.round(Math.max(outline, ...shadows) * 100) / 100, surface: 'rgb(' + Math.round(surface.r) + ',' + Math.round(surface.g) + ',' + Math.round(surface.b) + ')' };
+      };
+      const out = {};
+      const navLink = document.querySelector('.cp-nav a');
+      if (navLink) { navLink.focus(); out['navy navigation'] = ringOf(navLink); }
+      const brand = document.querySelector('.cp-brand');
+      if (brand) { brand.focus(); out['dark header'] = ringOf(brand); }
+      const panelLink = document.querySelector('.cp-action-list a');
+      if (panelLink) { panelLink.focus(); out['white panel'] = ringOf(panelLink); }
+      const stat = document.querySelector('.cp-stat');
+      if (stat) {
+        // Measure the interactive element on that surface, not the inert container.
+        const inside = stat.querySelector('a, button, input');
+        const probeEl = inside || stat;
+        if (inside) { inside.focus(); out['grey stat surface'] = ringOf(probeEl); }
+      }
+      const submit = document.querySelector('input[type=submit], button');
+      if (submit) { submit.focus(); out['form button'] = ringOf(submit); }
+      const input = document.querySelector('input[type=text]');
+      if (input) { input.focus(); out['text input'] = ringOf(input); }
+      document.activeElement && document.activeElement.blur();
+      return out;
+    });
+    for (const [surface, r] of Object.entries(probe)) {
+      ringSurfaces.push({ surface, contrast: r.best, surfaceColor: r.surface, pass: r.best >= 3 });
+    }
+    await page.close();
   }
 
   for (const ctx of Object.values(contexts)) await ctx.close();
@@ -340,15 +428,54 @@ function measureInPage() {
     fixturesPass,
     report,
     keyboard,
+    ringSurfaces,
+    manifest,
   };
   fs.writeFileSync(path.join(OUT, 'measurements.json'), JSON.stringify(result, null, 1));
+  fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 1));
 
   for (const r of report) {
     if (r.status !== 'measured') { console.log(`${r.route} @${r.width}px NOT-MEASURED (${r.reason})`); continue; }
     console.log(`${r.route} @${r.width}px overflow=${r.overflowX} unnamed=${r.unnamed.length}${r.unnamed.length ? ' ' + JSON.stringify(r.unnamed.slice(0, 3)) : ''} smallTargets=${r.smallTargets.filter(t => !t.exception).length}${r.smallTargets.some(t => t.exception) ? '(inline+ ' + r.smallTargets.filter(t => t.exception).length + ')' : ''} contrastFails=${r.contrastFailures.length}/${r.contrastChecked}${r.contrastFailures.length ? ' worst=' + r.contrastFailures[0].ratio + ':' + JSON.stringify(r.contrastFailures[0].text) : ''} manualBg=${r.contrastManual} controlFails=${r.controlContrastFails.length}/${r.controlContrastChecked} clipped=${r.clipped.length}`);
   }
   for (const k of keyboard) {
-    console.log(`keyboard ${k.page}: first=${JSON.stringify(k.firstFocus)} skip->${JSON.stringify(k.skipTarget)} visible=${k.focusVisible} outlined=${k.focusOutlined}`);
+    console.log(`keyboard ${k.page}: first=${JSON.stringify(k.firstFocus)} skip->${JSON.stringify(k.skipTarget)} visible=${k.focusVisible} outlined=${k.focusOutlined} ringContrast=${k.worstRingContrast}`);
+  }
+  for (const r of ringSurfaces) {
+    console.log(`focus ring on ${r.surface} (${r.surfaceColor}): ${r.contrast}:1 ${r.pass ? 'PASS' : 'FAIL'}`);
   }
   console.log(`coverage: ${measured.length}/${ROUTES.length * WIDTHS.length} route x viewport combinations measured (${ROUTES.length} routes x ${WIDTHS.length} widths), fixtures ${fixturesPass ? 'PASS' : 'FAIL'}`);
+
+  // Qualification gate: any defect makes the run fail. A report is not a pass.
+  const failures = [];
+  const notMeasured = report.filter(r => r.status !== 'measured');
+  if (notMeasured.length) failures.push(notMeasured.length + ' route x viewport combinations not measured: ' + notMeasured.map(r => r.route + '@' + r.width + ' (' + r.reason + ')').join(', '));
+  for (const r of measured) {
+    const where = r.route + '@' + r.width + 'px';
+    if (r.overflowX > 0) failures.push(where + ': horizontal overflow ' + r.overflowX + 'px');
+    if (r.unnamed.length) failures.push(where + ': unnamed controls ' + JSON.stringify(r.unnamed));
+    const badTargets = r.smallTargets.filter(t => !t.exception);
+    if (badTargets.length) failures.push(where + ': targets under 24px ' + JSON.stringify(badTargets));
+    if (r.contrastFailures.length) failures.push(where + ': text contrast ' + JSON.stringify(r.contrastFailures));
+    if (r.controlContrastFails.length) failures.push(where + ': control contrast ' + JSON.stringify(r.controlContrastFails));
+    if (r.clipped.length) failures.push(where + ': clipped content ' + JSON.stringify(r.clipped));
+  }
+  for (const k of keyboard) {
+    if (!k.skipTarget.onMain) failures.push('keyboard ' + k.page + ': skip link does not land on main');
+    if (!k.skipTarget.startVisible) failures.push('keyboard ' + k.page + ': skip target start not visible');
+    if (!k.focusVisible) failures.push('keyboard ' + k.page + ': focused element not visible in viewport');
+    if (!k.focusOutlined) failures.push('keyboard ' + k.page + ': focused element has no outline');
+    if (!k.focusRingContrast) failures.push('keyboard ' + k.page + ': focus ring contrast below 3:1 on at least one surface');
+  }
+  for (const r of ringSurfaces) {
+    if (!r.pass) failures.push('focus ring on ' + r.surface + ': ' + r.contrast + ':1');
+  }
+  if (failures.length) {
+    fs.writeFileSync(path.join(OUT, 'failures.txt'), failures.join('\n'));
+    console.error('\nQUALIFICATION FAILED (' + failures.length + '):\n' + failures.slice(0, 20).join('\n'));
+    process.exit(1);
+  }
+  // A passing run must not leave an earlier run's failures file behind as evidence.
+  try { fs.unlinkSync(path.join(OUT, 'failures.txt')); } catch (err) { /* none */ }
+  console.log('QUALIFICATION PASSED');
 })().catch(e => { console.error('MEASURE ERROR', e.message); process.exit(2); });
