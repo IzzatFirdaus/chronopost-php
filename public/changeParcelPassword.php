@@ -5,11 +5,13 @@ require_once('lib.php');
 isUser();
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<title>Courier / Cargo Tracking Script in PHP - Ver 0.97</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Chronopost - Change Password</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
+<link href="css/ui.css" rel="stylesheet" type="text/css">
 <link href="css/style.css" rel="stylesheet" type="text/css">
 <style>
 <!--
@@ -98,11 +100,13 @@ return true;
 </head>
 
 <body>
+<?php include("headerParcel.php"); ?>
+<main id="cp-main" tabindex="-1">
+<h1 class="cp-title" style="margin:8px 0;">Change Password</h1>
 <table border="0" cellpadding="0" cellspacing="0" align="center" width="900">
   <tbody><tr>
     <td width="900">
 	
-<?php include("headerParcel.php"); ?>
 	</td>
   </tr>
   
@@ -140,19 +144,19 @@ return true;
                           <td>&nbsp;</td>
                         </tr>
                         <tr>
-                          <td width="40%"><div align="right">Current Password: </div></td>
+                          <td width="40%"><div align="right"><label for="txtcur">Current Password:</label> </div></td>
                           <td width="60%"><div align="left">
                               <input name="txtcur" id="txtcur" type="password">
                           </div></td>
                         </tr>
                         <tr>
-                          <td width="40%"><div align="right">New Password: </div></td>
+                          <td width="40%"><div align="right"><label for="txtp">New Password:</label> </div></td>
                           <td width="60%"><div align="left">
                               <input name="txtp" id="txtp" type="password">
                           </div></td>
                         </tr>
                         <tr>
-                          <td><div align="right">Confirm Password: </div></td>
+                          <td><div align="right"><label for="txtcp">Confirm Password:</label> </div></td>
                           <td><div align="left">
                               <input name="txtcp" id="txtcp" type="password">
                           </div></td>
@@ -200,5 +204,6 @@ return true;
 </tbody></table>
 </td>
   </tr>
+</main>
 </body>
 </html>

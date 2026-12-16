@@ -8,11 +8,13 @@ $sql = "SELECT *
 $result = dbQuery($sql);		
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Chronopost - Customer List</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
+<link href="css/ui.css" rel="stylesheet" type="text/css">
 <link href="css/style.css" rel="stylesheet" type="text/css">
 <style>
 <!--
@@ -21,11 +23,12 @@ $result = dbQuery($sql);
 </style>
 </head>
 <body>
+<?php include("headerParcel.php"); ?>
+<main id="cp-main" tabindex="-1">
 <table border="0" cellpadding="0" cellspacing="0" align="center" width="900">
   <tbody><tr>
     <td width="900">
 
-<?php include("headerParcel.php"); ?>
 	</td>
   </tr>
   
@@ -83,7 +86,7 @@ function confirmDel(field,msg)
       <td class="LargeBlue" bgcolor="#FFFFFF" align="left">&nbsp;</td>
     </tr>
     <tr>
-      <td class="LargeBlue" bgcolor="#FFFFFF" align="left"><div class="Partext1" align="center"><strong>View All User Details </strong></div></td>
+      <td class="LargeBlue" bgcolor="#FFFFFF" align="left"><h1 class="cp-title" style="text-align:center;margin:0;">View All User Details</h1></td>
     </tr>
   </tbody></table>
 
@@ -137,5 +140,6 @@ function confirmDel(field,msg)
   </tr>
 </tbody>
 </table>
+</main>
 </body>
 </html>

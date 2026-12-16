@@ -7,359 +7,92 @@ $sql = "SELECT *
 		WHERE trackID = ?";
 $result = dbQuery($sql, array($cons));
 $no = dbNumRows($result);
-if($no == 1){
-while($data = dbFetchAssoc($result)) {
-extract($data);
+$parcel = $no == 1 ? dbFetchAssoc($result) : null;
+$history = array();
+if ($parcel) {
+	// Public history shows only status, location and time: comments can carry
+	// staff-authored text (e.g. an officer's username) and are not disclosed.
+	$hres = dbQuery("SELECT pStatus, pLocation, pShipTime
+		FROM track_shipment
+		WHERE cid = ?
+		ORDER BY pShipTime ASC, id ASC", array($parcel['cid']));
+	while ($row = dbFetchAssoc($hres)) {
+		$history[] = $row;
+	}
+}
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<title>Chronopost - Tracking Result</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Chronopost - Tracking result</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
-<link href="css/style.css" rel="stylesheet" type="text/css">
-<style>
-.style1 {color: #FF0000}
-.style3 {font-family: verdana, tohama, arial}
-</style>
+<link href="css/ui.css" rel="stylesheet" type="text/css">
 </head>
 <body>
-<table border="0" cellpadding="0" cellspacing="0" align="center" width="900">
-  <tbody>
-  <tr>
-    <td width="900">
- <img src="images/trheader.jpg" / alt="">
-	</td>
-  </tr>
-  <tr>
-    <td bgcolor="#FFFFFF">	
-<style>
-.ds_box {
-	background-color: #FFF;
-	border: 1px solid #000;
-	position: absolute;
-	z-index: 32767;
-}
-.ds_tbl {
-	background-color: #FFF;
-}
-.ds_head {
-	background-color: #333;
+<a href="#cp-main" class="cp-skip">Skip to main content</a>
+<div class="cp-page">
+	<header class="cp-header">
+		<img src="images/trheader.jpg" alt="Chronopost">
+	</header>
+	<div class="cp-accent" aria-hidden="true"></div>
 
-	color: #FFF;
+	<main id="cp-main" tabindex="-1" class="cp-main">
+<?php if ($parcel) {
+	extract($parcel, EXTR_SKIP);
+?>
+		<h1 class="cp-title">Tracking result</h1>
 
-	font-family: Arial, Helvetica, sans-serif;
+		<section class="cp-panel" aria-labelledby="parcel-heading">
+			<h2 class="cp-section" id="parcel-heading">Consignment <span class="cp-consignment"><?php echo e($trackID); ?></span></h2>
+			<p class="cp-status-line">Current status:
+				<span class="cp-status <?php echo $pStatus === 'Delivered' || $pStatus === 'Completed' ? 'cp-status-delivered' : 'cp-status-pending'; ?>"><?php echo e($pStatus); ?></span>
+			</p>
+			<dl class="cp-facts">
+				<dt>Shipment type</dt><dd><?php echo e($pType); ?></dd>
+				<dt>Weight</dt><dd><?php echo e($pWeight); ?> kg</dd>
+				<dt>Invoice no.</dt><dd><?php echo e($pInvoiceNo); ?></dd>
+				<dt>Booking mode</dt><dd><?php echo e($pPay); ?></dd>
+				<dt>Total freight</dt><dd><?php echo e($pFreight); ?> MYR</dd>
+				<dt>Mode</dt><dd><?php echo e($pMode); ?></dd>
+				<dt>Pickup date/time</dt><dd><?php echo e($pDate); ?> - <?php echo e($pTime); ?></dd>
+				<dt>Sender</dt><dd><?php echo e(maskName($pShip)); ?>, <?php echo e(maskAddress($shipAdd)); ?></dd>
+				<dt>Receiver</dt><dd><?php echo e(maskName($pReceive)); ?>, <?php echo e(maskAddress($pReceiveAdd)); ?></dd>
+			</dl>
+			<p class="cp-field-hint">Names and addresses are partially masked on the public tracking page.</p>
+		</section>
 
-	font-size: 13px;
+		<section class="cp-panel" aria-labelledby="history-heading">
+			<h2 class="cp-section" id="history-heading">Shipment history</h2>
+			<?php if ($history): ?>
+			<ol class="cp-timeline">
+				<?php foreach ($history as $h): ?>
+				<li>
+					<span class="cp-timeline-status"><?php echo e($h['pStatus']); ?></span>
+					<span class="cp-timeline-meta"><?php echo e($h['pShipTime']); ?> · <?php echo e($h['pLocation']); ?></span>
+				</li>
+				<?php endforeach; ?>
+			</ol>
+			<?php else: ?>
+			<div class="cp-empty">No status events recorded yet for this shipment.</div>
+			<?php endif; ?>
+		</section>
 
-	font-weight: bold;
+		<p><a href="trackParcelStatus.php" class="cp-inline-link">Track another parcel</a> ·
+			<a href="index.php" class="cp-inline-link">Return to main page</a></p>
+<?php } else { ?>
+		<section class="cp-error-state">
+			<h1 class="cp-title">Tracking number not found</h1>
+			<p>No shipment matches <strong><?php echo e($cons); ?></strong>. Check the number and try again.</p>
+			<p><a href="trackParcelStatus.php">Try another tracking number</a> · <a href="index.php">Return to main page</a></p>
+		</section>
+<?php } ?>
+	</main>
 
-	text-align: center;
-
-	letter-spacing: 2px;
-
-}
-.ds_subhead {
-	background-color: #CCC;
-	color: #000;
-	font-size: 12px;
-	font-weight: bold;
-	text-align: center;
-	font-family: Arial, Helvetica, sans-serif;
-	width: 32px;
-}
-.ds_cell {
-	background-color: #EEE;
-	color: #000;
-	font-size: 13px;
-
-	text-align: center;
-
-	font-family: Arial, Helvetica, sans-serif;
-
-	padding: 5px;
-
-	cursor: pointer;
-
-}
-.ds_cell:hover {
-	background-color: #F3F3F3;
-} /* This hover code won't work for IE */
-</style>
-<style>
-<!--
-body {
-	margin-left: 0px;
-	margin-top: 0px;
-	margin-right: 0px;
-	margin-bottom: 0px;
-}
--->
-</style>
-<table class="ds_box" id="ds_conclass" style="display: none;" cellpadding="0" cellspacing="0"> 
-  <tbody>
-  <tr> 
-    <td id="ds_calclass"> </td> 
-  </tr> 
-</tbody>
-</table> 
-  <br>
-  <table border="0" align="center" width="98%">
-    <tbody><tr>
-      <td class="Partext1" bgcolor="F9F5F5" align="center"><strong>Edit Shipment </strong></td>
-    </tr>
-  </tbody></table>
-  <br>
-  <table bgcolor="#EEEEEE" cellpadding="2" cellspacing="2" align="center" width="75%"> 
-    <tbody>
-	<tr>
-      <td class="Partext1" bgcolor="#FFFFFF" align="right"><div align="center">
-        <table border="0" cellpadding="1" cellspacing="1" width="80%">
-          <tbody>
-		  <tr>
-            <td width="55%"><div align="left" class="style3">Sender Name: </div>
-			</td>
-            <td width="45%"><div align="left" class="style3">
-              <?php echo e(maskName($pShip)); ?>
-            </div></td>
-          </tr>
-		  <tr>
-            <td><div align="left" class="style3">Sender Address : </div></td>
-            <td><div align="left" class="style3">
-			<?php echo e(maskAddress($shipAdd)); ?>
-			</div>
-			</td>
-          </tr>
-        </tbody>
-		</table>
-      </div>
-	  </td>
-      <td class="Partext1" bgcolor="#FFFFFF">
-	  <div align="center">
-        <table border="0" cellpadding="1" cellspacing="1" width="80%">
-          <tbody>
-		  <tr>
-            <td width="55%" class="style3"><div align="left">Receiver Name: </div></td>
-            <td width="45%" class="style3"><div align="left"><?php echo e(maskName($pReceive)); ?></div>
-			</td>
-          </tr>
-          <tr>
-            <td class="style3"><div align="left">Receiver Address : </div>
-			</td>
-            <td class="style3"><div align="left">
-			<?php echo e(maskAddress($pReceiveAdd)); ?>
-            </div>
-			</td>
-          </tr>
-        </tbody>
-		</table>
-      </div>
-	  </td>
-    </tr>
-    <tr>
-      <td class="Partext1" bgcolor="#FFFFFF" align="right">&nbsp;</td>
-      <td class="Partext1" bgcolor="#FFFFFF">&nbsp;</td>
-    </tr>
-    <tr> 
-      <td class="style3" bgcolor="#FFFFFF" align="right" width="336">Tracking Number: </td> 
-      <td class="style3" bgcolor="#FFFFFF" width="394"><font color="#FF0000"><?php echo e($trackID); ?></font>&nbsp;</td> 
-    </tr> 
-    <tr>
-      <td class="style3" bgcolor="#FFFFFF" align="right">Shipment Type: </td>
-      <td class="style3" bgcolor="#FFFFFF"><?php echo e($pType); ?>&nbsp;</td>
-    </tr>
-    <tr>
-      <td class="style3" bgcolor="#FFFFFF" align="right">Weight: </td>
-      <td class="style3" bgcolor="#FFFFFF"><?php echo e($pWeight); ?>&nbsp;kg</td>
-    </tr>
-    <tr>
-      <td class="style3" bgcolor="#F3F3F3" align="right">Invoice no.: </td>
-      <td class="style3" bgcolor="#FFFFFF"><?php echo e($pInvoiceNo); ?>&nbsp;</td>
-    </tr>
-    <tr>
-      <td class="style3" bgcolor="#F3F3F3" align="right">Booking Mode: </td>
-      <td class="style3" bgcolor="#FFFFFF"><?php echo e($pPay); ?>&nbsp;</td>
-    </tr>
-    <tr>
-      <td class="style3" bgcolor="#F3F3F3" align="right">Total freight: </td>
-      <td class="style3" bgcolor="#FFFFFF"><?php echo e($pFreight); ?>&nbsp;MYR.</td>
-    </tr>
-    <tr>
-      <td class="style3" bgcolor="#F3F3F3" align="right">Mode: </td>
-      <td class="style3" bgcolor="#FFFFFF"><?php echo e($pMode); ?></td>
-    </tr> 
-    <tr> 
-      <td class="style3" bgcolor="#FFFFFF" align="right">Pickup Date/Time: </td> 
-      <td class="style3" bgcolor="#FFFFFF">
-        <?php echo e($pDate); ?> -<span class="gentxt">
-		<?php echo e($pTime); ?>
-        </span> 
-		</td> 
-    </tr> 
-    <tr> 
-      <td class="style3" bgcolor="#FFFFFF" align="right">Status: </td> 
-      <td class="style3" bgcolor="#FFFFFF">&nbsp;<?php echo e($pStatus); ?></td> 
-    </tr>     
-    <tr> 
-      <td class="style3" bgcolor="#FFFFFF" align="right" valign="top">Comments: </td> 
-      <td class="style3" bgcolor="#FFFFFF">&nbsp;<?php echo e($pComment); ?></td> 
-    </tr> 
-  </tbody>
-  </table> 
-  <p>&nbsp;</p>
-  </td>
-  </tr>
-  <tr>
-    <td class="newtext" bgcolor="#FFFFFF"><div align="center"> <img src="images/arrow_right.gif" border="0" height="8" width="7" alt=""> &nbsp;<a href="index.php" class="REDLink">Return to Main Page</a></div></td>
-   </tr>
-  <tr>
-    <td><table border="0" cellpadding="0" cellspacing="0" align="center" width="900">
-  <tbody>
-  <tr>
-    <td bgcolor="#2284d5" height="40" width="476">&nbsp;
-	</td>
-    <td bgcolor="#2284d5" width="304">&nbsp;
-	</td>
-  </tr>
-</tbody>
-</table>
-</td>
-  </tr>
-</tbody>
-</table>
+	<footer class="cp-footer">
+		<p>Chronopost / Online Parcel Tracker: restored 2018 UTM diploma project.</p>
+	</footer>
+</div>
 </body>
 </html>
-
-<?php }//while
-}//if
-else {
-?>
-<!DOCTYPE html>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<title>Chronopost - Tracking Result</title>
-<link href="css/mystyle.css" rel="stylesheet" type="text/css">
-<link href="css/style.css" rel="stylesheet" type="text/css">
-<style>
-.style1 {color: #FF0000}
-.style3 {font-family: verdana, tohama, arial}
-</style>
-</head>
-<body>
-<table border="0" cellpadding="0" cellspacing="0" align="center" width="900">
-  <tbody><tr>
-    <td width="900">
-<?php include("headerParcel.php"); ?>
-	</td>
-  </tr>
-  <tr>
-    <td bgcolor="#FFFFFF">
-<style>
-.ds_box {
-	background-color: #FFF;
-	border: 1px solid #000;
-	position: absolute;
-	z-index: 32767;
-}
-.ds_tbl {
-	background-color: #FFF;
-}
-.ds_head {
-	background-color: #333;
-
-	color: #FFF;
-
-	font-family: Arial, Helvetica, sans-serif;
-
-	font-size: 13px;
-
-	font-weight: bold;
-
-	text-align: center;
-
-	letter-spacing: 2px;
-
-}
-.ds_subhead {
-	background-color: #CCC;
-	color: #000;
-	font-size: 12px;
-	font-weight: bold;
-	text-align: center;
-	font-family: Arial, Helvetica, sans-serif;
-	width: 32px;
-}
-.ds_cell {
-	background-color: #EEE;
-	color: #000;
-	font-size: 13px;
-
-	text-align: center;
-
-	font-family: Arial, Helvetica, sans-serif;
-
-	padding: 5px;
-
-	cursor: pointer;
-
-}
-.ds_cell:hover {
-	background-color: #F3F3F3;
-} /* This hover code won't work for IE */
-</style>
-<style>
-<!--
-body {
-	margin-left: 0px;
-	margin-top: 0px;
-	margin-right: 0px;
-	margin-bottom: 0px;
-}
--->
-</style>
-<table class="ds_box" id="ds_conclass" style="display: none;" cellpadding="0" cellspacing="0"> 
-  <tbody><tr> 
-    <td id="ds_calclass"> </td> 
-  </tr> 
-</tbody>
-</table> 
-<br>
-  <br>
-  <table bgcolor="#EEEEEE" cellpadding="2" cellspacing="2" align="center" width="75%">   
-    <tbody>
-	<tr>
-      <td class="Partext1" bgcolor="#FFFFFF" align="right"><div align="center">
-  <span class="Partext1"><br>
-   </span>
-  <table bgcolor="#EEEEEE" cellpadding="2" cellspacing="2" align="center" width="75%">
-     <tbody>
-	 <tr>
-<h3 style="font-family:Verdana; font-size:12px;">Tracking Number <font color="#FF0000"><?php echo e($cons); ?></font> not found. Please verify the Number.<br/>
-<a href="searchParcelEdit.php">Go Back</a> to Search Again.<hr><a href="index.php">Back to Main Menu</a></h3>
-
-       </tr>
-        </tbody>
-		</table>
-</td>
-  </tr>
-  <tr>
-    <td><table border="0" cellpadding="0" cellspacing="0" align="center" width="900">
-  <tbody>
-  <tr>
-    <td bgcolor="#2284d5" height="40" width="476">&nbsp;
-	</td>
-    <td bgcolor="#2284d5" width="304"><div align="right"></div>
-	</td>
-  </tr>
-</tbody>
-</table>
-</td>
-  </tr>
-</tbody>
-</table>
-</body>
-</html>
-<?php 
-}//else
-?>

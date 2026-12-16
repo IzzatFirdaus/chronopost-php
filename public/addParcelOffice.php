@@ -4,11 +4,13 @@ require_once('lib.php');
 isUser();
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Chronopost - Add Office</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
+<link href="css/ui.css" rel="stylesheet" type="text/css">
 <link href="css/style.css" rel="stylesheet" type="text/css">
 <style>
 
@@ -110,6 +112,7 @@ function MM_validateForm() { //v4.0
 
 <body>
 <?php include("headerParcel.php"); ?>
+<main id="cp-main" tabindex="-1">
 	</td>
   <tr>
     <td bgcolor="#FFFFFF">	
@@ -399,7 +402,7 @@ function getSelected(opt)
   <table border="0" align="center" width="100%">
     <tbody>
 	<tr>
-      <td class="Partext1" bgcolor="F9F5F5" align="center"><span class="headtext13">Add New Office Manager </span></td>
+      <td class="Partext1" bgcolor="F9F5F5" align="center"><span class="headtext13">Add New Office </span></td>
     </tr>
   </tbody>
   </table>
@@ -413,16 +416,7 @@ function getSelected(opt)
 </tr>
 </tbody></table>
 </div>
-<table border="0" cellpadding="0" cellspacing="0" align="center" width="75%">
-  <tbody>
-  <tr>
-    <td width="18"><img src="images/boxtopleftcorner.gif" alt="" height="13" width="18"></td>
-    <td background="images/boxtopBG.gif" width="734"></td>
-    <td width="18"><img src="images/boxtoprightcorner.gif" alt="" height="13" width="18"></td>
-  </tr>
-  <tr>
-    <td background="images/boxleftBG.gif"></td>
-    <td>
+<div class="cp-panel cp-form-panel">
 	<table border="0" cellpadding="0" cellspacing="0" align="center" width="98%">
       <tbody><tr>
         <td colspan="2" height="4"></td>
@@ -438,36 +432,36 @@ function getSelected(opt)
             </div></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right" width="138">Office Name: </td>
+            <td class="TrackMediumBlue" align="right" width="138"><label for="OfficeName">Office Name:</label></td>
             <td width="13">&nbsp;</td>
             <td width="477">
 			<input name="OfficeName" type="TEXT" id="OfficeName" size="40"  maxlength="100">                </td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Address: </td>
+            <td class="TrackMediumBlue" align="right"><label for="OfficeAddress">Address:</label></td>
             <td>&nbsp;</td>
             <td><span class="REDLink">
               <textarea name="OfficeAddress" cols="27" rows="2" id="OfficeAddress"></textarea>
               *</span></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">City: </td>
+            <td class="TrackMediumBlue" align="right"><label for="City">City:</label></td>
             <td>&nbsp;</td>
             <td><input name="City" id="City" maxlength="13" size="40" type="TEXT"></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Phone No.: </td>
+            <td class="TrackMediumBlue" align="right"><label for="PhoneNo">Phone No.:</label></td>
             <td>&nbsp;</td>
             <td><input name="PhoneNo" id="PhoneNo" maxlength="13" size="40" type="TEXT"></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Office Operation Time: </td>
+            <td class="TrackMediumBlue" align="right"><label for="OfficeTiming">Office Operation Time:</label></td>
             <td>&nbsp;</td>
             <td><input name="OfficeTiming" id="OfficeTiming" maxlength="30" size="40" type="TEXT"></td>
           </tr>
           
           <tr>
-            <td class="TrackMediumBlue" align="right">Person In Charge: </td>
+            <td class="TrackMediumBlue" align="right"><label for="ContactPerson">Person In Charge:</label></td>
             <td>&nbsp;</td>
             <td><input name="ContactPerson" id="ContactPerson" maxlength="50" size="40" type="TEXT"></td>
           </tr>
@@ -488,16 +482,7 @@ function getSelected(opt)
       </tr>
     </tbody>
 	</table>
-	</td>
-    <td background="images/boxrightBG.gif"></td>
-  </tr>
-   <tr>
-    <td width="18"><img src="images/boxbtmleftcorner.gif" alt="" height="12" width="18"></td>
-    <td background="images/boxbtmBG.gif" width="734"></td>
-    <td width="18"><img src="images/boxbtmrightcorner.gif" alt="" height="12" width="18"></td>
-  </tr>
-</tbody>
-</table>
+	</div>
 <br>
 </form> 
 	</td>
@@ -513,4 +498,6 @@ function getSelected(opt)
 </table>
 </td>
   </tr>
+</main>
+</body>
 </html>

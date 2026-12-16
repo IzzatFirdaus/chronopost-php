@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<title>Courier / Cargo Tracking Script in PHP - Ver 0.97</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Chronopost - Shipment Delivered</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
+<link href="css/ui.css" rel="stylesheet" type="text/css">
 </head>
 
 <body>
+<?php include("headerParcel.php"); ?>
+<main id="cp-main" tabindex="-1">
 <table border="0" cellpadding="0" cellspacing="0" align="center" width="900">
   <tbody><tr>
     <td width="900">
-<?php include("headerParcel.php"); ?>
 	</td>
   </tr>
   <tr>
@@ -40,7 +43,7 @@ function validate()
                 <td class="bottom" valign="middle">&nbsp;</td>
               </tr>
               <tr bgcolor="EFEFEF">
-                <td valign="top">Courier status changed to Delivered. <a href="courierParcelList.php">Click Here</a> To View The status </td>
+                <td valign="top"><div class="cp-alert cp-alert-success" role="status">Courier status changed to Delivered. <a href="courierParcelList.php">View the shipment list</a> </div></td>
               </tr>
               <tr bgcolor="EFEFEF">
                 <td class="TrackNormalBlue" bgcolor="#FFFFFF" valign="top">&nbsp;</td>
@@ -70,5 +73,6 @@ function validate()
   </tr>
 </tbody>
 </table>
+</main>
 </body>
 </html>

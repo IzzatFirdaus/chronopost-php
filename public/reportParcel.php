@@ -4,12 +4,14 @@ require_once('lib.php');
 isUser();
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Chronopost - Report</title>
 <link href="css/style.css" rel="stylesheet" type="text/css">
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
+<link href="css/ui.css" rel="stylesheet" type="text/css">
 <style>
 <!--
 .style110 {font-family: Verdana, Arial, Helvetica, sans-serif;font-size: 11px;	color: #000000;
@@ -20,10 +22,12 @@ isUser();
 </head>
 
 <body>
+<?php include("headerParcel.php"); ?>
+<main id="cp-main" tabindex="-1">
+<h1 class="cp-title" style="margin:8px 0;">Report</h1>
 <table border="0" cellpadding="0" cellspacing="0" align="center" width="780">
   <tbody><tr>
     <td width="780">
-<?php include("headerParcel.php"); ?>	
 	</td>
   </tr> 
   <tr>
@@ -101,5 +105,6 @@ isUser();
   </tr>
 </tbody>
 </table>
+</main>
 </body>
 </html>

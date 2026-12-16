@@ -11,11 +11,13 @@ $sql = "SELECT cid, trackID, pShip, pReceive, pDate, pTime, pStatus
 $result = dbQuery($sql);		
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Chronopost - Delivered Shipments</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
+<link href="css/ui.css" rel="stylesheet" type="text/css">
 <link href="css/style.css" rel="stylesheet" type="text/css">
 <style>
 <!--
@@ -24,10 +26,12 @@ $result = dbQuery($sql);
 </style>
 </head>
 <body>
+<?php include("headerParcel.php"); ?>
+<main id="cp-main" tabindex="-1">
+<h1 class="cp-title" style="margin:8px 0;">Delivered Shipments</h1>
 <table border="0" cellpadding="0" cellspacing="0" align="center" width="900">
   <tbody><tr>
     <td width="900">
-<?php include("headerParcel.php"); ?>
 	</td>
   </tr>
 
@@ -145,5 +149,6 @@ function confirmDel(field,msg)
   </tr>
 </tbody>
 </table>
+</main>
 </body>
 </html>

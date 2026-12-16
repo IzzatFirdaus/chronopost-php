@@ -5,11 +5,13 @@ require_once('lib.php');
 isUser();
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Chronopost - Search and Edit Shipment</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
+<link href="css/ui.css" rel="stylesheet" type="text/css">
 <link href="css/style_002.htm" rel="stylesheet" type="text/css">
 <style>
 <!--
@@ -19,6 +21,8 @@ isUser();
 </head>
 <body>
 <?php include("headerParcel.php"); ?>
+<main id="cp-main" tabindex="-1">
+<h1 class="cp-title" style="margin:8px 0;">Search and Edit Shipment</h1>
 <table border="0" cellpadding="0" cellspacing="0" align="center" width="900">
   <tbody><tr>
     <td width="780">
@@ -58,7 +62,7 @@ isUser();
               </tr>
               <tr bgcolor="EFEFEF">
 			  <form action="searchParcelCourier.php" method="post">
-                <td valign="top"><div align="right">Enter Tracking Number </div></td>
+                <td valign="top"><div align="right"><label for="track">Enter Tracking Number</label> </div></td>
                 <td valign="top"><div align="left">
                   <input name="Consignment" class="gentxt" id="track" maxlength="50" type="text">
                 </div></td>
@@ -98,5 +102,6 @@ isUser();
   </tr>
 </tbody>
 </table>
+</main>
 </body>
 </html>

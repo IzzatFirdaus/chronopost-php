@@ -1,0 +1,726 @@
+/* Chronopost UI layer (v1.1.0).
+   Design tokens and shared components on top of the 2018 stylesheets.
+   Policy: docs/ui-ux/design-policy.md. No external fonts or assets. */
+:root {
+	--cp-blue: #2284d5;
+	--cp-blue-dark: #0a2f5b;
+	--cp-yellow: #ffcc00;
+	--cp-surface: #ffffff;
+	--cp-surface-2: #f3f6f9;
+	--cp-bg-page: #0a2f5b;
+	--cp-text: #222222;
+	--cp-text-muted: #555555;
+	--cp-border: #c9d4de;
+	--cp-border-strong: #6b7c8c;
+	--cp-link: #00509e;
+	--cp-success: #1d6f42;
+	--cp-success-bg: #e6f3ea;
+	--cp-danger: #b3261e;
+	--cp-danger-bg: #fbeae9;
+	--cp-info-bg: #e8f2fb;
+	--cp-focus-inner: #000000; /* two-colour indicator: one ring always clears 3:1 */
+	--cp-focus-outer: #ffcc00; /* black: >=18:1 on light surfaces; yellow: 8.84:1 on navy, 13.89:1 on black */
+	--cp-space-1: 4px;
+	--cp-space-2: 8px;
+	--cp-space-3: 16px;
+	--cp-space-4: 24px;
+	--cp-radius: 6px;
+	--cp-font: Verdana, Arial, Helvetica, sans-serif;
+	--cp-font-size-title: 18px;
+	--cp-font-size-section: 14px;
+	--cp-font-size-body: 13px;
+	--cp-font-size-data: 12px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+body {
+	font-family: var(--cp-font);
+	font-size: var(--cp-font-size-body);
+	line-height: 1.45;
+	color: var(--cp-text);
+	background: var(--cp-bg-page);
+}
+a {
+	color: var(--cp-link);
+}
+/* Navigation and standalone links reach the 24px target minimum (WCAG 2.5.8). */
+a {
+	display: inline-block;
+	padding: 2px 4px;
+	min-height: 24px;
+}
+/* Inline text links inside content keep their flow but still get a 24px
+   line box so the target height meets WCAG 2.5.8. */
+td .gentxt a,
+td a.REDLink,
+p a,
+li a,
+.cp-inline-link,
+.cp-panel a,
+.cp-action-list a {
+	display: inline-block;
+	padding:  2px 4px;
+	min-height: 24px;
+	line-height: 20px;
+}
+/* Icon-only row actions get the 24px target. */
+a img {
+	vertical-align: middle;
+	min-width: 24px;
+}
+a:has(> img) {
+	min-height: 24px;
+	line-height: 24px;
+}
+
+/* Focus: visible ring for keyboard users on every control (WCAG 2.4.7). */
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+	/* Two adjacent rings: the inner black clears 3:1 on every light surface,
+	   the outer yellow clears 3:1 on the navy navigation and the black header
+	   (WCAG 1.4.11, 2.4.7). No single-colour ring can do both. */
+	outline: 2px solid var(--cp-focus-inner);
+	outline-offset: 1px;
+	box-shadow: 0 0 0 5px var(--cp-focus-outer);
+}
+
+/* Fluid images; the width attribute stays as an intrinsic-size hint. */
+img {
+	max-width: 100%;
+}
+img[src$="trheader.jpg"] {
+	height: auto;
+}
+
+/* ------------------------------------------------------------------ */
+/* Page frame                                                          */
+/* ------------------------------------------------------------------ */
+.cp-page {
+	max-width: 960px;
+	margin: 0 auto;
+	background: var(--cp-surface);
+	box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
+}
+/* Authenticated pages keep their 2018 table frame in the markup; the shell
+   turns the body into the container and lets that frame fill it, so the
+   header, content and footer share one width and one alignment (VIS-01). */
+.cp-officer-shell,
+body:has(.cp-shell-header) {
+	max-width: 1040px;
+	margin: 0 auto;
+	background: var(--cp-surface);
+	box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
+	padding: 0 var(--cp-space-3) var(--cp-space-3);
+}
+body:has(.cp-shell-header) {
+	min-width: 0;
+}
+/* The historical 900px frame becomes fluid inside the shell. */
+body:has(.cp-shell-header) > table,
+body:has(.cp-shell-header) > table > tbody > tr > td[width] {
+	width: 100% !important;
+	max-width: 100%;
+}
+.cp-shell-header {
+	border-bottom: 3px solid var(--cp-yellow);
+	margin-bottom: var(--cp-space-3);
+}
+.cp-shell-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--cp-space-2);
+	background: #000;
+	padding: var(--cp-space-1) var(--cp-space-2);
+}
+.cp-brand img {
+	display: block;
+	height: 44px; /* compact branding: the banner supports the UI instead of dominating it (VIS-02) */
+	width: auto;
+}
+.cp-shell-account {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--cp-space-2);
+	align-items: center;
+	color: #fff;
+	font-size: var(--cp-font-size-data);
+}
+.cp-shell-account a {
+	color: var(--cp-yellow);
+}
+.cp-shell-user {
+	color: #fff;
+}
+.cp-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--cp-space-1) var(--cp-space-3);
+	background: var(--cp-blue-dark);
+	padding: var(--cp-space-1) var(--cp-space-2);
+}
+.cp-nav-group {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--cp-space-1);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.cp-nav-label {
+	color: #dceaf7;
+	font-size: var(--cp-font-size-data);
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	margin-right: var(--cp-space-1);
+}
+/* The 2018 header links (#4358A4 on #99CCFF = 3.92:1) fail WCAG 1.4.3;
+   the darker navy keeps the identity at 7.78:1. */
+.headtext13 {
+	color: #1b2c66;
+}
+.cp-nav-group a {
+	color: #fff;
+	text-decoration: none;
+	padding: var(--cp-space-1) var(--cp-space-2);
+	border-radius: 3px;
+	min-height: 24px;
+	display: inline-flex;
+	align-items: center;
+}
+.cp-nav-group a:hover {
+	background: var(--cp-blue-dark);
+	text-decoration: underline;
+}
+.cp-header {
+	background: #000;
+	text-align: center;
+	padding: var(--cp-space-2);
+}
+.cp-accent {
+	height: 10px;
+	background: var(--cp-yellow);
+}
+.cp-main {
+	padding: var(--cp-space-4);
+}
+.cp-footer {
+	background: var(--cp-bg-page);
+	color: #fff;
+	padding: var(--cp-space-3) var(--cp-space-4);
+}
+.cp-footer-band {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--cp-space-2);
+	justify-content: center;
+}
+.cp-footer-band img {
+	height: auto;
+}
+
+/* ------------------------------------------------------------------ */
+/* Typography                                                          */
+/* ------------------------------------------------------------------ */
+h1.cp-title,
+.cp-title {
+	font-size: var(--cp-font-size-title);
+	color: var(--cp-blue-dark);
+	margin: 0 0 var(--cp-space-3);
+	font-weight: bold;
+}
+h2.cp-section,
+.cp-section {
+	font-size: var(--cp-font-size-section);
+	color: var(--cp-blue-dark);
+	margin: var(--cp-space-3) 0 var(--cp-space-2);
+	font-weight: bold;
+}
+
+/* ------------------------------------------------------------------ */
+/* Panels (grouping by closed region: GT-1, Common Region)              */
+/* ------------------------------------------------------------------ */
+.cp-panel {
+	border: 1px solid var(--cp-border);
+	border-radius: var(--cp-radius);
+	background: var(--cp-surface);
+	padding: var(--cp-space-3);
+	margin-bottom: var(--cp-space-3);
+}
+.cp-panel-title {
+	font-size: var(--cp-font-size-section);
+	color: #fff;
+	background: var(--cp-blue-dark);
+	margin: calc(-1 * var(--cp-space-3)) calc(-1 * var(--cp-space-3)) var(--cp-space-2);
+	padding: var(--cp-space-1) var(--cp-space-3);
+	font-weight: bold;
+}
+.cp-list {
+	margin: 0;
+	padding-left: var(--cp-space-4);
+}
+.cp-list li {
+	margin: var(--cp-space-1) 0;
+}
+
+/* Homepage */
+.cp-home-intro {
+	display: grid;
+	grid-template-columns: 130px minmax(0, 1fr) 260px;
+	gap: var(--cp-space-4);
+	align-items: start;
+}
+.cp-home-logos img {
+	display: block;
+	margin: 0 auto var(--cp-space-2);
+}
+.cp-home-text p {
+	margin: 0 0 var(--cp-space-2);
+}
+
+/* Homepage hero: the track form is the primary action */
+.cp-home-hero {
+	background: var(--cp-surface-2);
+	border: 1px solid var(--cp-border);
+	border-radius: var(--cp-radius);
+	padding: var(--cp-space-4);
+	margin-bottom: var(--cp-space-3);
+}
+.cp-track-form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--cp-space-2);
+	align-items: center;
+}
+.cp-track-input {
+	flex: 1 1 260px;
+	min-height: 40px;
+	font-size: var(--cp-font-size-section);
+}
+.cp-track-form input[type="submit"] {
+	min-height: 40px;
+	padding: 0 var(--cp-space-4);
+}
+.cp-track-form .cp-field-hint {
+	flex-basis: 100%;
+}
+
+/* Officer overview: figures from real queries, task-first actions */
+.cp-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+	gap: var(--cp-space-2);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.cp-stat {
+	background: var(--cp-surface-2);
+	border: 1px solid var(--cp-border);
+	border-radius: var(--cp-radius);
+	padding: var(--cp-space-2) var(--cp-space-3);
+}
+.cp-stat-value {
+	display: block;
+	font-size: 22px;
+	font-weight: bold;
+	color: var(--cp-blue-dark);
+}
+.cp-stat-label {
+	display: block;
+	font-size: var(--cp-font-size-data);
+	color: var(--cp-text-muted);
+}
+.cp-grid-2 {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: var(--cp-space-3);
+}
+.cp-action-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.cp-action-list li {
+	padding: var(--cp-space-1) 0;
+	border-bottom: 1px solid var(--cp-surface-2);
+}
+.cp-action-list li:last-child {
+	border-bottom: 0;
+}
+.cp-action-list .cp-field-hint {
+	display: block;
+}
+.cp-narrow {
+	max-width: 460px;
+	margin: 0 auto;
+}
+
+/* Tracking result: key/value facts and the history timeline */
+.cp-consignment {
+	font-family: monospace;
+	color: var(--cp-blue-dark);
+}
+.cp-status-line {
+	font-size: var(--cp-font-size-section);
+	margin: 0 0 var(--cp-space-2);
+}
+.cp-facts {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	gap: var(--cp-space-1) var(--cp-space-3);
+	margin: 0 0 var(--cp-space-2);
+}
+.cp-facts dt {
+	font-weight: bold;
+	color: var(--cp-text-muted);
+}
+.cp-facts dd {
+	margin: 0;
+}
+.cp-timeline {
+	list-style: none;
+	margin: 0;
+	padding: 0 0 0 var(--cp-space-3);
+	border-left: 3px solid var(--cp-blue);
+}
+.cp-timeline li {
+	position: relative;
+	padding: 0 0 var(--cp-space-3) var(--cp-space-2);
+}
+.cp-timeline li::before {
+	content: "";
+	position: absolute;
+	left: calc(-1 * var(--cp-space-3) - 7px);
+	top: 4px;
+	width: 11px;
+	height: 11px;
+	border-radius: 50%;
+	background: var(--cp-blue);
+}
+.cp-timeline-status {
+	display: block;
+	font-weight: bold;
+	color: var(--cp-blue-dark);
+}
+.cp-timeline-meta,
+.cp-timeline-comment {
+	display: block;
+	font-size: var(--cp-font-size-data);
+	color: var(--cp-text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Navigation bands (IA-2)                                             */
+/* ------------------------------------------------------------------ */
+.cp-nav-band {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--cp-space-2);
+	align-items: center;
+	padding: var(--cp-space-1) var(--cp-space-2);
+}
+.cp-nav-band a {
+	padding: var(--cp-space-1) var(--cp-space-2);
+	min-height: 24px;
+	display: inline-flex;
+	align-items: center;
+}
+
+/* ------------------------------------------------------------------ */
+/* Buttons                                                             */
+/* ------------------------------------------------------------------ */
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+button {
+	min-height: 32px;
+	min-width: 24px;
+	padding: var(--cp-space-1) var(--cp-space-3);
+	border: 1px solid var(--cp-blue-dark);
+	border-radius: 4px;
+	background: var(--cp-blue-dark);
+	color: #fff;
+	font-family: var(--cp-font);
+	font-size: var(--cp-font-size-body);
+	cursor: pointer;
+}
+input[type="submit"]:hover,
+input[type="button"]:hover,
+button:hover {
+	background: #06203f;
+	text-decoration: underline;
+}
+
+/* Emphasis inside a button keeps the button's own contrast: colour is not
+   repurposed on a coloured ground (WCAG 1.4.3); underline carries the stress. */
+button span,
+input[type="submit"] + span {
+	color: inherit;
+	text-decoration: underline;
+	font-weight: bold;
+}
+/* Buttons styled by the historical .gentxt keep their own text colour out
+   of the way: a control's label is read against the control (WCAG 1.4.3). */
+button.gentxt,
+input[type="submit"].gentxt {
+	color: #fff;
+}
+
+/* ------------------------------------------------------------------ */
+/* Forms                                                               */
+/* ------------------------------------------------------------------ */
+input[type="text"],
+input:not([type]),
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+input[type="search"],
+select,
+textarea {
+	min-height: 28px;
+	max-width: 100%;
+	box-sizing: border-box;
+	padding: 3px var(--cp-space-1);
+	/* Control boundary carries the affordance, so it needs 3:1 (WCAG 1.4.11). */
+	border: 1px solid var(--cp-border-strong);
+	border-radius: 3px;
+	font-family: var(--cp-font);
+	font-size: var(--cp-font-size-body);
+	background: var(--cp-surface);
+}
+input[type="checkbox"],
+input[type="radio"] {
+	min-width: 24px;
+	min-height: 24px;
+}
+label {
+	font-weight: normal;
+}
+.cp-field {
+	margin-bottom: var(--cp-space-2);
+}
+/* Form panel: one clean container replaces the 2018 bitmap box frame (VIS-06). */
+.cp-form-panel {
+	max-width: 780px;
+	margin: 0 auto var(--cp-space-3);
+}
+.cp-form-panel table {
+	width: 100%;
+}
+.cp-form-panel td input[size],
+.cp-form-panel td textarea,
+.cp-form-panel td select {
+	width: 100%;
+	max-width: 420px;
+}
+.cp-form-panel td textarea {
+	max-height: 120px;
+}
+.cp-field > label,
+.cp-label {
+	display: block;
+	font-weight: bold;
+	margin-bottom: 2px;
+}
+.cp-field-hint {
+	color: var(--cp-text-muted);
+	font-size: var(--cp-font-size-data);
+}
+
+
+.cp-required {
+	color: var(--cp-danger);
+}
+.cp-form-actions {
+	display: flex;
+	gap: var(--cp-space-2);
+	align-items: center;
+	flex-wrap: wrap;
+	margin-top: var(--cp-space-2);
+}
+
+/* ------------------------------------------------------------------ */
+/* Feedback                                                            */
+/* ------------------------------------------------------------------ */
+.cp-alert {
+	border: 1px solid;
+	border-left-width: 6px;
+	border-radius: var(--cp-radius);
+	padding: var(--cp-space-2) var(--cp-space-3);
+	margin-bottom: var(--cp-space-3);
+}
+.cp-alert-error {
+	border-color: var(--cp-danger);
+	background: var(--cp-danger-bg);
+	color: var(--cp-danger);
+}
+.cp-alert-success {
+	border-color: var(--cp-success);
+	background: var(--cp-success-bg);
+	color: var(--cp-success);
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Status indicators: word first, tint secondary (WCAG 1.4.1)          */
+/* ------------------------------------------------------------------ */
+.cp-status {
+	font-weight: bold;
+}
+.cp-status::before {
+	content: "\25CF\00a0";
+}
+.cp-status-delivered,
+.cp-status-completed {
+	color: var(--cp-success);
+}
+.cp-status-pending,
+.cp-status-transit,
+.cp-status-landed,
+.cp-status-picked {
+	color: var(--cp-blue-dark);
+}
+
+/* ------------------------------------------------------------------ */
+/* Data tables (real shipment/management data stays a table)           */
+/* ------------------------------------------------------------------ */
+.cp-table-wrap {
+	overflow-x: auto;
+	max-width: 100%;
+	border: 1px solid var(--cp-border);
+	border-radius: var(--cp-radius);
+}
+table.cp-table {
+	border-collapse: collapse;
+	width: 100%;
+	font-size: var(--cp-font-size-data);
+}
+table.cp-table th {
+	background: var(--cp-blue-dark);
+	color: #fff;
+	text-align: left;
+	padding: var(--cp-space-1) var(--cp-space-2);
+}
+table.cp-table td {
+	border-top: 1px solid var(--cp-border);
+	padding: var(--cp-space-1) var(--cp-space-2);
+	vertical-align: top;
+}
+table.cp-table tbody tr:nth-child(even) {
+	background: var(--cp-surface-2);
+}
+
+/* ------------------------------------------------------------------ */
+/* Empty and error states                                              */
+/* ------------------------------------------------------------------ */
+.cp-empty,
+.cp-error-state {
+	border: 1px dashed var(--cp-border);
+	border-radius: var(--cp-radius);
+	padding: var(--cp-space-4);
+	text-align: center;
+	color: var(--cp-text-muted);
+	margin: var(--cp-space-3) 0;
+}
+.cp-error-state {
+	border-color: var(--cp-danger);
+	color: var(--cp-danger);
+}
+.cp-empty a,
+.cp-error-state a {
+	color: var(--cp-link);
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilities                                                           */
+/* ------------------------------------------------------------------ */
+.cp-visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+.cp-skip {
+	position: absolute;
+	left: -9999px;
+	top: 0;
+	background: var(--cp-yellow);
+	color: #000;
+	padding: var(--cp-space-2) var(--cp-space-3);
+	z-index: 100;
+	font-weight: bold;
+}
+.cp-skip:focus {
+	left: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Responsive                                                          */
+/* ------------------------------------------------------------------ */
+@media (max-width: 768px) {
+	table[width] {
+		width: 100% !important;
+	}
+	td[width] {
+		width: auto !important;
+	}
+	.cp-main {
+		padding: var(--cp-space-3);
+	}
+	.cp-home-intro {
+		grid-template-columns: 1fr;
+	}
+	.cp-home-logos {
+		text-align: center;
+	}
+	.cp-home-logos img {
+		display: inline-block;
+		margin: 0 var(--cp-space-2);
+	}
+}
+@media (max-width: 900px) {
+	table {
+		width: 100% !important;
+	}
+	td {
+		max-width: 100% !important;
+	}
+}
+@media (max-width: 480px) {
+	input[type="text"],
+	input[type="password"],
+	input[type="email"],
+	input[type="search"],
+	select,
+	textarea {
+		width: 100%;
+	}
+	/* Long words may break on a 320px screen so no table keeps a ~400px
+	   min-content width (WCAG 1.4.10 reflow). */
+	td,
+	div {
+		overflow-wrap: anywhere;
+	}
+	.cp-page {
+		box-shadow: none;
+	}
+}
+
+/* Enhanced text spacing / zoom (WCAG 1.4.12): nothing uses fixed heights
+   for text containers, so increased line-height and spacing do not clip. */

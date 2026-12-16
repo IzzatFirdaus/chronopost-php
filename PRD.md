@@ -130,6 +130,16 @@ Legend: **[O]** original 2018 behaviour documented by the source and history; **
 - AR2 Keyboard-operable forms and links; no JavaScript-only navigation paths required for core flows.
 - AR3 Target WCAG 2.2 AA where applicable, but **no formal accessibility certification is claimed**: the 2018 markup predates it and only limited automated checks were run.
 
+### 11.1 v1.1.0 accessibility objectives
+
+- AR4 Every page declares its language and scales to the device width (viewport meta), so mobile browsers do not zoom out.
+- AR5 Every form control on audited forms has a programmatic accessible name.
+- AR6 No page requires horizontal scrolling at 320 CSS px.
+- AR7 Every keyboard-focusable control shows a visible focus indicator, and a skip link bypasses repeated navigation.
+- AR8 Every control meets the WCAG 2.5.8 AA 24×24 CSS px minimum target size.
+- AR9 Status and errors are never communicated by colour alone.
+- AR10 These objectives are verified by measurement (`scripts/ui-measure.js`, keyboard passes) and recorded in `docs/ui-ux/audit-report.md`; screen-reader and real-user verification are explicitly out of reach and documented as unmeasured.
+
 ## 12. Database requirements
 
 - Six historical tables preserved: `track_courier`, `track_dispatch`, `track_office`, `track_officer`, `track_shipment`, `track_user`.
@@ -167,6 +177,7 @@ Legend: **[O]** original 2018 behaviour documented by the source and history; **
 - `courierParcelStatus.php` is an unreferenced 2018 template kept for fidelity.
 - Browser journeys run headless through the Playwright library (Playwright MCP was not activated).
 - No rate limiting or bot protection.
+- UI/UX (v1.1.0): the 2018 table-based page structure is preserved; layout tables were not converted to semantic HTML on untouched pages. Client-side validation is still the original `alert()`-based JavaScript. Screen-reader behaviour, 200% text resize, full-page contrast and real-user testing remain unmeasured (see `docs/ui-ux/audit-report.md`).
 
 ## 16. Future improvements
 

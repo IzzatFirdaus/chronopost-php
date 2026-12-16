@@ -1,6 +1,10 @@
 <?php 
 //session_start();
 ?>
+<?php
+//session_start();
+?>
+<a href="#cp-main" class="cp-skip">Skip to main content</a>
 <table border="0" cellpadding="0" cellspacing="0" align="center" width="900">
   <tbody>
   <tr>
@@ -38,12 +42,13 @@ if(isset($_SESSION['user_name'])) {
   <tbody><tr style="height:25px;">
     <td bgcolor="#99CCFF" width="4">&nbsp;</td>
     <td bgcolor="#99CCFF" width="350">&nbsp;</td>
-    <td bgcolor="#99CCFF" width="130"><div align="center"><a href="admins.php" class="headtext13"></a></div></td>
+    <td bgcolor="#99CCFF" width="130"><div align="center"><a href="admins.php" class="headtext13">Home </a></div></td>
     <td bgcolor="#99CCFF" width="10"></td>
-    <td bgcolor="#99CCFF" width="162"><div align="center"><a href="admins.php" class="headtext13">Home </a> </div></td>
+    <td bgcolor="#99CCFF" width="162"></td>
     <td bgcolor="#99CCFF" width="7">|</td>
     <td bgcolor="#99CCFF" width="125"><div align="center"><a href="processParcel.php?action=logOut" class="headtext13">Logout </a></div>
 	</td>
   </tr>
 </tbody>
 </table>
+<span id="cp-main" tabindex="-1"></span>

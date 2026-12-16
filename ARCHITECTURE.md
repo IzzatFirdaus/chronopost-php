@@ -34,7 +34,7 @@ MariaDB (isolated dev instance, 127.0.0.1:3307) chronopost_dev
 
 ### 1.2 Application entry points
 
-- Web entry points: every page in `public/` (46 PHP files). `public/index.php` is the homepage.
+- Web entry points: every page in `public/` (36 PHP entry pages; 44 PHP files including the 8 include-only components). `public/index.php` is the homepage.
 - Form targets: `public/processParcel.php` for all writes.
 - Operational entry points: `scripts/Start-Chronopost.ps1`, `scripts/Stop-Chronopost.ps1` (PowerShell), `scripts/router.php` (server router).
 - CLI entry points: `tests/static-checks.php`, `tests/auth-checks.php`, `scripts/r10-journeys.js` (Node + Playwright).
@@ -78,6 +78,19 @@ Under Apache or nginx the same guarantees require equivalent rules (the router i
 ### 1.6 Session lifecycle
 
 `session.php` starts one strict session per request; login calls `session_regenerate_id()`; logout (`processParcel.php` `logOut()`) clears `$_SESSION`, expires the cookie with matching path/domain/secure/httponly/samesite attributes, and calls `session_destroy()`.
+
+### 1.6.1 Presentation layer (v1.1.0)
+
+The pages remain server-rendered procedural PHP; the presentation layer changed without touching routing, authentication or business logic:
+
+- `public/css/ui.css` is loaded after the historical stylesheets on every full page. It defines CSS custom-property tokens (colour, spacing, typography, focus), component classes (panels, headings, buttons, form controls, alerts, status words, `.cp-table`, empty/error states, timeline, facts, stats), a two-colour `:focus-visible` indicator (black inner ring plus yellow outer ring, because no single colour reaches 3:1 on both white and navy), 24×24 minimum targets, fluid images, a responsive rule set and skip-link/visually-hidden utilities.
+- `lang="en"` and a `width=device-width` viewport on every page; UTF-8 declared everywhere.
+- Form controls carry meaningful `<label for>` names (the harness treats an empty label as no label).
+- **Main landmark ownership**: the shared header `headerParcel.php` never opens `<main>`; each page owns exactly one `<main id="cp-main">` around its real content, and the skip link in the header targets it. This was a corrective pass: an earlier version opened `main` inside a table cell in the header, and the HTML parser closed it at the cell boundary, leaving the landmark empty on list pages (verified in the rendered DOM).
+- The shared header renders a compact brand bar, account actions (role-dependent: the officer-only Change password link is hidden from couriers) and a grouped, role-aware navigation with `aria-current="page"` on the current destination.
+- Design decisions and their evidence live in `docs/ui-ux/`; the measurement harness is `scripts/ui-measure.js`, which is a qualification gate (non-zero exit on any measured defect) and covers 30 route-role scenarios × 6 widths with authenticated sessions.
+
+The historical inline styles and layout tables remain on pages outside the redesigned set. This is deliberate and documented: the presentation was modernised where evidence showed a defect, without rewriting working 2018 pages.
 
 ### 1.7 CSRF protection
 

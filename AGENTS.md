@@ -46,6 +46,15 @@ Chronopost is a restored 2018 diploma project: procedural PHP + MySQLi, no frame
 9. **Report genuine blockers**; do not silently work around them with destructive actions.
 10. **Never claim tests passed without evidence**: quote the command and its real result.
 
+### UI/UX rules (v1.1.0 framework governance)
+
+- Read `docs/ui-ux/design-policy.md` before any interface change; the policy is Chronopost's own, not another repository's.
+- Cite the narrowest framework rule for a design finding (see `docs/ui-ux/source-review.md`); a framework name is not a finding, and a preference is not a rule.
+- Verify rendered claims by measurement (`scripts/ui-measure.js`), never from source alone. Mark what you could not measure as `UNMEASURED` in `docs/ui-ux/audit-report.md`.
+- Keep WCAG 2.2 AA as the normative bar and cite success criteria, never principles. Do not describe house preferences (e.g. 44px targets) as WCAG conformance.
+- Preserve the 2018 identity: no new branding, external fonts, icon services or invented features. Accessibility and responsive fixes are in scope; a full redesign is not.
+- Never communicate a state by colour alone, and never remove a text label in favour of an icon.
+
 ## 4. Git rules
 
 - Never fabricate history, backdate commits or rewrite existing commits.

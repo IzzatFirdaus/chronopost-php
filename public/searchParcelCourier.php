@@ -17,11 +17,13 @@ while($data = dbFetchAssoc($result)) {
 extract($data);
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Chronopost - Search Shipment</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
+<link href="css/ui.css" rel="stylesheet" type="text/css">
 <link href="css/style.css" rel="stylesheet" type="text/css">
 <style>
 .style1 {color: #FF0000}
@@ -29,10 +31,11 @@ extract($data);
 </style>
 </head>
 <body>
+<?php include("headerParcel.php"); ?>
+<main id="cp-main" tabindex="-1">
 <table border="0" cellpadding="0" cellspacing="0" align="center" width="900">
   <tbody><tr>
     <td width="900">
-<?php include("headerParcel.php"); ?>
 	</td>
   </tr>
   <tr>
@@ -235,6 +238,7 @@ body {
   </tr>
 </tbody>
 </table>
+</main>
 </body>
 </html>
 
@@ -243,11 +247,13 @@ body {
 else {
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Chronopost - Search Shipment</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
+<link href="css/ui.css" rel="stylesheet" type="text/css">
 <link href="css/style.css" rel="stylesheet" type="text/css">
 <style>
 .style1 {color: #FF0000}
@@ -256,10 +262,11 @@ else {
 </head>
 
 <body>
+<?php include("headerParcel.php"); ?>
+<main id="cp-main" tabindex="-1">
 <table border="0" cellpadding="0" cellspacing="0" align="center" width="900">
   <tbody><tr>
     <td width="900">
-<?php include("headerParcel.php"); ?>
 	</td>
   </tr>
   <tr>
@@ -362,6 +369,7 @@ body {
   </tr>
 </tbody>
 </table>
+</main>
 </body>
 </html>
 <?php 

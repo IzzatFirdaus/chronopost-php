@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<title>Courier / Cargo Tracking Script in PHP - Ver 0.97</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Chronopost - Customer Added</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
+<link href="css/ui.css" rel="stylesheet" type="text/css">
 </head>
 
 <body>
+<?php include("headerParcel.php"); ?>
+<main id="cp-main" tabindex="-1">
 <table border="0" cellpadding="0" cellspacing="0" align="center" width="900">
   <tbody><tr>
     <td width="900">
-<?php include("headerParcel.php"); ?>
 	</td>
   </tr>
   
@@ -42,7 +45,7 @@ function validate()
                 <td class="bottom" valign="middle">&nbsp;</td>
               </tr>
               <tr bgcolor="EFEFEF">
-                <td valign="top">User Add Success. <a href="userProfile.php">Click Here</a> To Login and View User Profile</td>
+                <td valign="top"><div class="cp-alert cp-alert-success" role="status">User Add Success. <a href="userProfile.php">Log in to view the customer list</a></div></td>
               </tr>
               <tr bgcolor="EFEFEF">
                 <td class="TrackNormalBlue" bgcolor="#FFFFFF" valign="top">&nbsp;</td>
@@ -73,5 +76,6 @@ function validate()
   </tr>
 </tbody>
 </table>
+</main>
 </body>
 </html>

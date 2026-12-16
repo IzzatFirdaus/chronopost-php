@@ -10,11 +10,13 @@ $sql = "SELECT cid, trackID, pShip, pReceive, pDate, pTime, pStatus
 $result = dbQuery($sql);
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <title>Chronopost - Shipment List</title>
     <link href="css/mystyle.css" rel="stylesheet" type="text/css">
+<link href="css/ui.css" rel="stylesheet" type="text/css">
     <link href="css/style.css" rel="stylesheet" type="text/css">
 
     <script src="static/sorttable.js"></script>
@@ -28,12 +30,13 @@ $result = dbQuery($sql);
     </style>
 </head>
 <body>
+<?php include("headerParcel.php"); ?>
+<main id="cp-main" tabindex="-1">
 <table border="0" cellpadding="0" cellspacing="0" align="center" width="900">
     <tbody>
     <tr>
         <td width="900">
 
-            <?php include("headerParcel.php"); ?>
         </td>
     </tr>
     <tr>
@@ -85,7 +88,7 @@ $result = dbQuery($sql);
                 </tr>
                 <tr>
                     <td class="LargeBlue" bgcolor="#FFFFFF" align="left">
-                        <div class="Partext1" align="center"><strong>Update Shipment</strong></div>
+                        <h1 class="cp-title" style="text-align:center;margin:0;">Update Shipment</h1>
                     </td>
                 </tr>
                 </tbody>
@@ -150,5 +153,6 @@ $result = dbQuery($sql);
     </tr>
     </tbody>
 </table>
+</main>
 </body>
 </html>

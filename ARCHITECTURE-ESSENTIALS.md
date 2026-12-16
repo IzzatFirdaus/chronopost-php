@@ -62,6 +62,10 @@ No role column exists: roles equal session type. Guards run server-side at the t
 7. No secrets in the repo; `config.php` stays out of Git and out of `public/`.
 8. The notification log is written outside the web root and never contains e-mail addresses.
 
+- One `<main>` landmark per page, owned by the page (never opened inside the shared header or a table cell), targeted by the header's skip link.
+- Exactly one shared navigation: `headerParcel.php` (role-aware; officer-only links hidden from couriers but still guarded server-side).
+- No framework, no build step, no new dependency.
+
 ## Coding conventions
 
 - Procedural functions, snake/lower camel names as in 2018 (`checkUser`, `addCons`).
@@ -85,6 +89,8 @@ After any change:
 - `php tests/static-checks.php` (29 checks)
 - `php tests/auth-checks.php` (25 checks)
 - browser journeys `node scripts/r10-journeys.js <evidence-dir>` when UI or routing changes (41 journeys, server running)
+
+UI/UX changes additionally follow `docs/ui-ux/design-policy.md`, and rendered measurements are taken with `node scripts/ui-measure.js <evidence-dir>`: no page may overflow horizontally at 320px, every control keeps a visible focus ring and a >= 24px target, and every audited form control keeps an accessible name. Findings and unmeasured items go in `docs/ui-ux/audit-report.md`; a rendered claim without a measurement is not a pass.
 
 ## Prohibited architectural changes
 

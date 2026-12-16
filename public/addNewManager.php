@@ -8,11 +8,13 @@ $sql = "SELECT DISTINCT(officeName)
 $result = dbQuery($sql);		
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Chronopost - Add Manager</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
+<link href="css/ui.css" rel="stylesheet" type="text/css">
 <link href="css/style.css" rel="stylesheet" type="text/css">
 <style>
 
@@ -113,6 +115,7 @@ function MM_validateForm() { //v4.0
 </head>
 <body>
 <?php include("headerParcel.php"); ?>
+<main id="cp-main" tabindex="-1">
   <tr>
     <td bgcolor="#FFFFFF">
 <table class="ds_box" id="ds_conclass" style="display: none;" cellpadding="0" cellspacing="0"> 
@@ -139,16 +142,7 @@ function MM_validateForm() { //v4.0
 </tr>
 </tbody></table>
 </div>
-<table border="0" cellpadding="0" cellspacing="0" align="center" width="75%">
-  <tbody>
-   <tr>
-    <td width="18"><img src="images/boxtopleftcorner.gif" alt="" height="13" width="18"></td>
-    <td background="images/boxtopBG.gif" width="734"></td>
-    <td width="18"><img src="images/boxtoprightcorner.gif" alt="" height="13" width="18"></td>
-  </tr> 
-  <tr>
-     <td background="images/boxleftBG.gif"></td> 
-    <td><table border="0" cellpadding="0" cellspacing="0" align="center" width="98%">
+<div class="cp-panel cp-form-panel"><table border="0" cellpadding="0" cellspacing="0" align="center" width="98%">
       <tbody><tr>
         <td colspan="2" height="4"></td>
       </tr>
@@ -163,39 +157,39 @@ function MM_validateForm() { //v4.0
             </div></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right" width="138">Manager Name: </td>
+            <td class="TrackMediumBlue" align="right" width="138"><label for="ManagerName">Manager Name:</label></td>
             <td width="13">&nbsp;</td>
             <td width="477">
 			<input name="ManagerName" type="TEXT" id="ManagerName" size="40"  maxlength="100">                
 			</td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Password: </td>
+            <td class="TrackMediumBlue" align="right"><label for="Password">Password:</label></td>
             <td>&nbsp;</td>
             <td><input name="Password" id="Password" maxlength="20" size="40" type="password"></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Address: </td>
+            <td class="TrackMediumBlue" align="right"><label for="Address">Address:</label></td>
             <td>&nbsp;</td>
             <td><span class="REDLink">
               <textarea name="Address" cols="27" rows="2" id="Address"></textarea>
               *</span></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Email: </td>
+            <td class="TrackMediumBlue" align="right"><label for="Email">Email:</label></td>
             <td>&nbsp;</td>
             <td><input name="Email" id="Email" maxlength="40" size="40" type="TEXT"></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Phone No.: </td>
+            <td class="TrackMediumBlue" align="right"><label for="PhoneNo">Phone No.:</label></td>
             <td>&nbsp;</td>
             <td><input name="PhoneNo" id="PhoneNo" maxlength="30" size="40" type="TEXT"></td>
           </tr>
           <tr>
-            <td class="TrackMediumBlue" align="right">Office Name: </td>
+            <td class="TrackMediumBlue" align="right"><label for="OfficeName">Office Name:</label></td>
             <td>&nbsp;</td>
             <td>
-			<select name="OfficeName">
+			<select name="OfficeName" id="OfficeName">
 			<?php 
 			while($data = dbFetchAssoc($result)){
 			?>
@@ -223,16 +217,7 @@ function MM_validateForm() { //v4.0
       <tr>
         <td>&nbsp;</td>
        </tr>
-    </tbody></table></td>
-    <td background="images/boxrightBG.gif"></td>
-  </tr>
-  <tr>
-    <td width="18"><img src="images/boxbtmleftcorner.gif" alt="" height="12" width="18"></td>
-    <td background="images/boxbtmBG.gif" width="734"></td>
-    <td width="18"><img src="images/boxbtmrightcorner.gif" alt="" height="12" width="18"></td>
-  </tr>
-</tbody>
-</table>
+    </tbody></table></div>
 <br>
 </form> 
 	</td>
@@ -248,5 +233,6 @@ function MM_validateForm() { //v4.0
 </table>
 </td>
   </tr>
+</main>
 </body>
 </html>
