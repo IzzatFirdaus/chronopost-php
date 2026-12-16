@@ -38,6 +38,14 @@ Substantial presentation-layer redesign on `feature/1.1.0-ui-ux`, authorised by 
 - PHP lint 0 errors; static 29/29; auth 25/25; browser journeys 41/41; Composer validate (warnings only) and audit clean; final rendered measurement 162/162 combinations clean with contrast fixtures 7/7.
 - Journey A3's PII assertion was made precise (names the sensitive strings) because history office names are not PII; it was not weakened.
 
+### Corrective pass (final review round)
+- Main landmark fixed for real: the shared header no longer opens `<main>`; each page owns one `<main id="cp-main">` around its content, verified in the rendered DOM (list pages previously had an empty landmark because the parser closed it at the table-cell boundary). Two pages without a header (search results branch, success page) got landmarks too.
+- Focus indicator is now two-colour (black + yellow), measured 8.84:1 on navy navigation, 13.89:1 on the black header and 21:1 on white panels (WCAG 1.4.11, 2.4.7); the previous single orange ring failed on navy.
+- `aria-current="page"` marks the current navigation destination (verified per page).
+- Couriers no longer see Change password (the page is officer-only); courier Add page added to the measurement matrix.
+- `scripts/ui-measure.js` is a qualification gate: non-zero exit on any unmeasured route, overflow, unnamed control, small target, contrast failure, focus-ring failure, keyboard failure or fixture failure (verified: exit 2 unreachable server, exit 0 clean). Accessible-name check rejects empty labels; screenshots captured at all six widths with a manifest.
+- Documentation reconciled: focus tokens, button vocabulary, viewport inventory, route-role counts, zoom evidence scope and review status in `docs/ui-ux/`, `ARCHITECTURE.md` and `ARCHITECTURE-ESSENTIALS.md`.
+
 ### Review follow-up (independent agents, two rounds)
 - Fail-open masking fixed: one-token names and comma-less addresses are now redacted, never returned whole.
 - Staff navigation renders only for signed-in sessions; anonymous visitors see Staff login and Home.

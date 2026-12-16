@@ -62,6 +62,10 @@ No role column exists: roles equal session type. Guards run server-side at the t
 7. No secrets in the repo; `config.php` stays out of Git and out of `public/`.
 8. The notification log is written outside the web root and never contains e-mail addresses.
 
+- One `<main>` landmark per page, owned by the page (never opened inside the shared header or a table cell), targeted by the header's skip link.
+- Exactly one shared navigation: `headerParcel.php` (role-aware; officer-only links hidden from couriers but still guarded server-side).
+- No framework, no build step, no new dependency.
+
 ## Coding conventions
 
 - Procedural functions, snake/lower camel names as in 2018 (`checkUser`, `addCons`).

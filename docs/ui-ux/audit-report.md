@@ -7,16 +7,16 @@ Rendered evidence: TRUE for layout, viewport and accessible-name checks (headles
 
 - Surfaces: all 46 PHP entry pages under `public/`, grouped as public (homepage, tracking, result), customer (register/login), officer (login, dashboard, registration, lists, search, reports, office/personnel/customer management, password), courier (login, list, edit, delivery, history).
 - States covered: populated and error/not-found (tracking), default form state, denial redirects (via the 41 browser journeys). Empty list states and server-error states were inspected in source only.
-- Viewports: 320, 390, 768, 1280 (and 1440 by CSS reasoning; not separately measured). Themes: one theme exists; none was invented.
+- Viewports: 320, 390, 768, 1280, 1440, 1920 (the harness's six widths). Themes: one theme exists; none was invented.
 - Frameworks applied: Heuristics H1-H10, WCAG 2.2 AA criteria in the overlay, Shneiderman SHR-1..7, Fitts/Hick (Laws of UX), Laws of UI 1-7, Gestalt GT-1..6, Norman NRM-1..6, IA-1..6, GP-1..5, TOG-1..8.
 
 ## Findings
 
 Status after implementation (2026-12-16). Measurements from `scripts/ui-measure.js`; final evidence in `%LOCALAPPDATA%\Chronopost\evidence\ui-final-v110`.
 
-Final measurement (2026-12-16, `ui-final-v110-r2`): **29 routes x 6 widths (320/390/768/1280/1440/1920) = 174 combinations, 174 measured**. Aggregated across all combinations: **0 pages with horizontal overflow, 0 unnamed form controls, 0 controls under 24x24 CSS px (after the inline exception check found none exempt), 0 text-contrast failures, 0 non-text (control boundary) contrast failures, 0 clipped elements**. The contrast algorithm passes 7/7 self-test fixtures, including transparent and layered backgrounds. The keyboard pass found the skip link first in tab order, its activation landing on the main landmark with the start of content in view, and every focused control visible with a 3px outline.
+Final measurement (2026-12-16, `ui-final-v110-polish`): **30 routes x 6 widths (320/390/768/1280/1440/1920) = 180 combinations, 180 measured**, covering public, officer, courier and customer roles. The harness is now a gate: it exits non-zero on any unmeasured combination, overflow, unnamed control, non-exempt target under 24px, text or non-text contrast failure, focus-ring contrast failure, keyboard failure or fixture failure (verified in both directions: exit 2 against an unreachable server, exit 0 only when clean). Aggregated: **0 failures in every category**. Contrast fixtures 7/7. Focus ring (two-colour black+yellow) measured on navy navigation 8.84:1, black header 13.89:1, white panel 21:1. The keyboard pass found the skip link first, landing on the main landmark with its start in view.
 
-Coverage reconciliation: `public/` holds 46 PHP entry pages plus include-only files. 29 routes are measured (5 public, 21 officer-only, 2 courier, 1 customer). Excluded, with reasons recorded in the harness `excluded` list: the POST-only dispatcher, the 7 success/confirmation pages (reached in the browser journeys), the unreferenced 2018 template, and include-only components. Earlier figures are superseded: "115/115" was 23 routes x 5 widths; the first six-width run was 27 routes (162).
+Coverage reconciliation: `public/` holds 46 PHP entry pages plus include-only files. 30 route-role scenarios are measured (5 public, 21 officer, 3 courier, 1 customer): several URL paths are deliberately tested under different roles, so the count is scenarios, not distinct paths. Excluded, with reasons in the harness `excluded` list: the POST-only dispatcher, the 7 success/confirmation pages (reached in the browser journeys; the shared shell is measured through `successParcel.php`), the unreferenced 2018 template, and include-only components. Earlier figures are superseded: "115/115" was 23 routes x 5 widths; then 162 (27 routes), 174 (29 routes).
 
 Known limits: screen-reader output (4.1.3), real touch interaction and real-user testing remain UNMEASURED; the text-contrast pass covers every rendered text node's computed style but cannot see text painted by background images (none are used behind text).
 
@@ -95,7 +95,7 @@ Rendered results after these fixes: 29 routes x 6 widths = 174/174 measured, 0 o
 |---|---|---|
 | Screen-reader announcements (4.1.3) | No screen reader available in this environment | NVDA/VoiceOver session |
 | Touch interaction (pointer behaviour, not just size) | No touch device | Device testing |
-| 200% text resize / 400% zoom | Not run this session | Browser zoom pass per WCAG-EM 2.0 sample |
+| 200% text resize / 400% zoom | Measured on 5 representative pages only (see the resize note above: 0 overflow); not run across all 30 routes | Browser zoom pass per WCAG-EM 2.0 sample for every route |
 | Real-user usability | No participants | Moderated testing |
 | Full contrast of every text node | Only sampled nodes measured | Automated full-tree scan with correct compositing |
 

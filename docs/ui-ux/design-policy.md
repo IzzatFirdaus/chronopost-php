@@ -21,7 +21,7 @@ The restored 2018 identity is kept: the blue-and-yellow courier palette, the hea
 | `--cp-link` | `#00509e` | links on white (contrast >= 4.5:1) |
 | `--cp-success` | `#1d6f42` | success text (paired with words always) |
 | `--cp-danger` | `#b3261e` | error text (paired with words always) |
-| `--cp-focus` | `#ff8c00` | focus ring (3:1 against adjacent colours) |
+| `--cp-focus-inner` / `--cp-focus-outer` | `#000000` / `#ffcc00` | two-colour focus indicator (black ring >= 18:1 on light surfaces; yellow ring 8.84:1 on navy, 13.89:1 on black) |
 
 Rules: every hue carries meaning (UI-2); no state is communicated by colour alone (UI-3, WCAG 1.4.1); the palette adds no decorative gradient.
 
@@ -46,7 +46,7 @@ Rules: every hue carries meaning (UI-2); no state is communicated by colour alon
 
 ## Buttons and controls
 
-- One button vocabulary (`.cp-btn`, `.cp-btn-primary`); minimum target 24×24 CSS px (WCAG 2.5.8) and primary actions aim for 44px height (Fitts margin, not a conformance claim).
+- One button vocabulary (styled `input[type=submit]`, `button`, `input[type=button]`, `input[type=reset]` elements in `ui.css`, no alias class); minimum target 24×24 CSS px (WCAG 2.5.8) and primary actions aim for 40px height (Fitts margin, not a conformance claim).
 - `<input>`/`<select>`/`<textarea>` share one style; every control has a visible focus indicator (2.4.7).
 
 ## Forms

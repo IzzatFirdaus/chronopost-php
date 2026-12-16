@@ -81,14 +81,16 @@ Under Apache or nginx the same guarantees require equivalent rules (the router i
 
 ### 1.6.1 Presentation layer (v1.1.0)
 
-No architectural change: the pages remain server-rendered procedural PHP. The UI work is a CSS layer plus attribute fixes:
+The pages remain server-rendered procedural PHP; the presentation layer changed without touching routing, authentication or business logic:
 
-- `public/css/ui.css` is loaded after the historical stylesheets (`mystyle.css`, `aalpha.css`) on every full page. It defines CSS custom-property tokens (colour, spacing, focus), a `:focus-visible` ring, 24×24 minimum targets, fluid images, a responsive rule set (tables shrink below the 900px design width; long words may break under 480px), and skip-link/visually-hidden utilities.
-- Every page declares `lang="en"` and a `width=device-width` viewport.
-- Form controls on the audited forms carry `<label for>` names.
-- Design decisions and their evidence live in `docs/ui-ux/` (`design-policy.md`, `audit-report.md`); the measurement script is `scripts/ui-measure.js`.
+- `public/css/ui.css` is loaded after the historical stylesheets on every full page. It defines CSS custom-property tokens (colour, spacing, typography, focus), component classes (panels, headings, buttons, form controls, alerts, status words, `.cp-table`, empty/error states, timeline, facts, stats), a two-colour `:focus-visible` indicator (black inner ring plus yellow outer ring, because no single colour reaches 3:1 on both white and navy), 24×24 minimum targets, fluid images, a responsive rule set and skip-link/visually-hidden utilities.
+- `lang="en"` and a `width=device-width` viewport on every page; UTF-8 declared everywhere.
+- Form controls carry meaningful `<label for>` names (the harness treats an empty label as no label).
+- **Main landmark ownership**: the shared header `headerParcel.php` never opens `<main>`; each page owns exactly one `<main id="cp-main">` around its real content, and the skip link in the header targets it. This was a corrective pass: an earlier version opened `main` inside a table cell in the header, and the HTML parser closed it at the cell boundary, leaving the landmark empty on list pages (verified in the rendered DOM).
+- The shared header renders a compact brand bar, account actions (role-dependent: the officer-only Change password link is hidden from couriers) and a grouped, role-aware navigation with `aria-current="page"` on the current destination.
+- Design decisions and their evidence live in `docs/ui-ux/`; the measurement harness is `scripts/ui-measure.js`, which is a qualification gate (non-zero exit on any measured defect) and covers 30 route-role scenarios × 6 widths with authenticated sessions.
 
-The historical inline styles and layout tables remain. This is deliberate: the 2018 markup is the artifact, and the CSS layer modernises presentation without rewriting it.
+The historical inline styles and layout tables remain on pages outside the redesigned set. This is deliberate and documented: the presentation was modernised where evidence showed a defect, without rewriting working 2018 pages.
 
 ### 1.7 CSRF protection
 
