@@ -1,139 +1,49 @@
-<?php
-//session_start();
-?>
 <a href="#cp-main" class="cp-skip">Skip to main content</a>
-<table border="0" cellpadding="0" cellspacing="0" align="center" width="900">
-    <tbody>
-    <tr>
-        <td>
-            <style>
-                <!--
-                .style2 {
-                    color: #FFFFFF
-                }
-
-                -->
-            </style>
-
-            <table border="0" cellpadding="0" cellspacing="0" width="900">
-                <tbody>
-                <tr>
-                    <td colspan="15">
-                        <img src="images/trheader.jpg" height="109" width="900" alt="">
-                    </td>
-                </tr>
-                <tr bgcolor="#2284d5">
-                    <td height="30" width="110">
-                        <div align="center"><span class="headtext13 style2"><strong>SHIPMENT:</strong></span></div>
-                    </td>
-                    <td height="30" width="83">
-                        <div class="lowerstyle" align="center"><a href="addParcelCourier.php">Add</a></div>
-                    </td>
-                    <td width="4">
-                        <div align="left">|</div>
-                    </td>
-                    <td height="30" width="74">
-                        <div class="lowerstyle" align="center"><a href="courierParcelList.php">Update</a></div>
-                    </td>
-                    <td width="4">
-                        <div align="left">|</div>
-                    </td>
-                    <td width="89">
-                        <div class="lowerstyle" align="center">
-                            <div align="center"><a href="searchParcelEdit.php">Search &amp; Edit </a></div>
-                        </div>
-                    </td>
-                    <td width="3">
-                        <div align="left">|</div>
-                    </td>
-                    <td height="30" width="96">
-                        <div align="center"><span class="headtext13 style2"><strong>REPORTS</strong></span><span
-                                    class="heading"><strong> : </strong></span></div>
-                    </td>
-                    <td height="30" width="83">
-                        <div class="lowerstyle" align="center"><a href="deliveredParcelList.php">Delivered </a></div>
-                    </td>
-                    <td width="3">|</td>
-                    <td width="76">
-                        <div class="lowerstyle" align="center"><a href="chronoParcelList.php">Chronology </a></div>
-                    </td>
-                    <td width="3">&nbsp;</td>
-                    <td width="71">
-                        <div class="lowerstyle" align="center"></div>
-                    </td>
-                    <td width="3"></td>
-                    <td height="30" width="80">
-                    </td>
-                </tr>
-                </tbody>
-            </table>
-
-            <?php
-            if (isset($_SESSION['user_name'])) {
-                ?>
-                <table border="0" cellpadding="0" cellspacing="0" width="900">
-                    <tbody>
-                    <tr style="height:25px;">
-                        <td bgcolor="#E2E2E2" width="4">&nbsp;</td>
-                        <td bgcolor="#E2E2E2" width="240">&nbsp;<b>Admin Menu </b></td>
-                        <td bgcolor="#E2E2E2" width="130">
-                            <div align="center"><a href="officeParcelList.php" class="headtext13">Office Details </a>
-                            </div>
-                        </td>
-                        <td bgcolor="#E2E2E2" width="10">|</td>
-                        <td bgcolor="#E2E2E2" width="100">
-                            <div align="center"><a href="addParcelOffice.php" class="headtext13">Add New Office </a>
-                            </div>
-                        </td>
-                        <td bgcolor="#E2E2E2" width="10">|</td>
-                        <td bgcolor="#E2E2E2" width="162">
-                            <div align="center"><a href="managerParcelList.php" class="headtext13">Manager Details </a>
-                            </div>
-                        </td>
-                        <td bgcolor="#E2E2E2" width="7">|</td>
-                        <td bgcolor="#E2E2E2" width="125">
-                            <div align="center"><a href="addNewManager.php" class="headtext13">Add New Manager </a>
-                            </div>
-                        </td>
-                        <td bgcolor="#E2E2E2" width="10">|</td>
-                        <td bgcolor="#E2E2E2" width="125">
-                            <div align="center"><a href="addDispatch.php" class="headtext13">Add New Dispatch </a></div>
-                        </td>
-                        <td bgcolor="#E2E2E2" width="10">|</td>
-                        <td bgcolor="#E2E2E2" width="125">
-                            <div align="center"><a href="dispatchList.php" class="headtext13">Dispatch Details </a>
-                            </div>
-                        </td>
-                        <td bgcolor="#E2E2E2" width="10">|</td>
-                        <td bgcolor="#E2E2E2" width="125">
-                            <div align="center"><a href="userList.php" class="headtext13">User List</a></div>
-                        </td>
-                    </tr>
-                    </tbody>
-                </table>
-                <?php
-            }
-            ?>
-            <table border="0" cellpadding="0" cellspacing="0" width="900">
-                <tbody>
-                <tr style="height:25px;">
-                    <td bgcolor="#99CCFF" width="4">&nbsp;</td>
-                    <td bgcolor="#99CCFF" width="350">&nbsp;</td>
-                    <td bgcolor="#99CCFF" width="130"></td>
-                    <td bgcolor="#99CCFF" width="10"></td>
-                    <td bgcolor="#99CCFF" width="162">
-                        <div align="center"><a href="admins.php" class="headtext13">Home </a></div>
-                    </td>
-                    <td bgcolor="#99CCFF" width="7">|</td>
-                    <td bgcolor="#99CCFF" width="125">
-                        <div align="center"><a href="changeParcelPassword.php" class="headtext13">Change Password </a></div>
-                    </td>
-                    <td bgcolor="#99CCFF" width="7">|</td>
-                    <td bgcolor="#99CCFF" width="125">
-                        <div align="center"><a href="processParcel.php?action=logOut" class="headtext13">Logout </a>
-                        </div>
-                    </td>
-                </tr>
-                </tbody>
-            </table>
-<span id="cp-main" tabindex="-1"></span>
+<div class="cp-shell-header">
+	<div class="cp-shell-bar">
+		<a href="<?php echo isset($_SESSION['courier_name']) ? 'courierParcelList.php' : 'admins.php'; ?>" class="cp-brand">
+			<img src="images/trheader.jpg" alt="Chronopost">
+		</a>
+		<div class="cp-shell-account">
+			<span class="cp-shell-user"><?php
+				if (isset($_SESSION['courier_name'])) { echo htmlspecialchars($_SESSION['courier_name'], ENT_QUOTES, 'UTF-8') . ' (courier)'; }
+				elseif (isset($_SESSION['user_name'])) { echo htmlspecialchars($_SESSION['user_name'], ENT_QUOTES, 'UTF-8') . ' (officer)'; }
+			?></span>
+			<a href="changeParcelPassword.php">Change password</a>
+			<a href="processParcel.php?action=logOut">Logout</a>
+		</div>
+	</div>
+	<nav class="cp-nav" aria-label="Main">
+		<?php if (isset($_SESSION['courier_name'])): /* courier: workflow only */ ?>
+		<ul class="cp-nav-group" aria-label="Shipments">
+			<li class="cp-nav-label" aria-hidden="true">Shipments</li>
+			<li><a href="courierParcelList.php">List / update</a></li>
+			<li><a href="addParcelCourier.php">Add</a></li>
+		</ul>
+		<?php else: ?>
+		<ul class="cp-nav-group">
+			<li><a href="admins.php">Overview</a></li>
+		</ul>
+		<ul class="cp-nav-group" aria-label="Shipments">
+			<li class="cp-nav-label" aria-hidden="true">Shipments</li>
+			<li><a href="addParcelCourier.php">Add</a></li>
+			<li><a href="courierParcelList.php">List / update</a></li>
+			<li><a href="searchParcelEdit.php">Search</a></li>
+		</ul>
+		<ul class="cp-nav-group" aria-label="Reports">
+			<li class="cp-nav-label" aria-hidden="true">Reports</li>
+			<li><a href="deliveredParcelList.php">Delivered</a></li>
+			<li><a href="chronoParcelList.php">Chronology</a></li>
+			<li><a href="reportParcel.php">Report</a></li>
+		</ul>
+		<ul class="cp-nav-group" aria-label="Manage">
+			<li class="cp-nav-label" aria-hidden="true">Manage</li>
+			<li><a href="officeParcelList.php">Offices</a></li>
+			<li><a href="managerParcelList.php">Managers</a></li>
+			<li><a href="dispatchList.php">Couriers</a></li>
+			<li><a href="userList.php">Customers</a></li>
+		</ul>
+		<?php endif; ?>
+	</nav>
+</div>
+<main id="cp-main" tabindex="-1">

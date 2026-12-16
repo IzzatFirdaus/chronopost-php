@@ -6,173 +6,70 @@ $error = "";
 if(isset($_POST['txtusername'])){
 	$error = checkCustomer($_POST['txtusername'],$_POST['txtpassword']); /* txtusername txtpassword */
 }//if
-
-require_once('dB.php');
-$sql = "SELECT DISTINCT(userName)
-		FROM track_user";
-$result = dbQuery($sql);
-
 ?>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<title>Login</title>
-<link href="css/style.css" rel="stylesheet" type="text/css">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Chronopost - Customer login</title>
 <link href="css/mystyle.css" rel="stylesheet" type="text/css">
 <link href="css/ui.css" rel="stylesheet" type="text/css">
 <script>
-<!--
-function memloginvalidate()
-{
-   if(document.form1.txtusername.value == "")
-     {
-        alert("Please enter admin UserName.");
-        document.form1.txtusername.focus();
-        return false;
-     }
-   if(document.form1.txtpassword.value == "")
-     {
-        alert("Please enter admin Password.");
-        document.form1.txtpassword.focus();
-        return false;
-     }
-   }
-
-//-->
+	function memloginvalidate() {
+		if (document.form1.txtusername.value == "") {
+			alert("Please enter your username.");
+			document.form1.txtusername.focus();
+			return false;
+		}
+		if (document.form1.txtpassword.value == "") {
+			alert("Please enter your password.");
+			document.form1.txtpassword.focus();
+			return false;
+		}
+	}
 </script>
 </head>
-<body onLoad="document.form1.txtusername.focus();">
+<body>
 <a href="#cp-main" class="cp-skip">Skip to main content</a>
-<table id="Outer" bgcolor="#FFFFFF" border="0" cellpadding="0" cellspacing="0" align="center" width="780">
-  <tbody><tr>
-    <td><table id="inner" border="0" cellpadding="3" cellspacing="3" height="500" align="center" width="96%">
-      <tbody><tr>
-        <td>
-		<link href="css/style.css" rel="stylesheet" type="text/css">
-<style>
-<!--
-.style2 {color: #FFFFFF}
--->
-</style>
-<table border="0" cellpadding="0" cellspacing="0" width="782">
-<tbody>
-<tr>
-<td colspan="15"><img src="images/trheader.jpg" height="109" width="780" alt=""></td>
-</tr>
-      <tr>
-        <td><div align="center">
-          <span class="redtext"><strong>          
-		  </strong></span><br>  
-              <br>
-        </div>
-          <table border="0" cellpadding="0" cellspacing="0" align="center" width="300">
-            <tbody><tr>
-              <td width="18"><img src="images/boxtopleftcorner.gif" alt="" height="13" width="18"></td>
-              <td background="images/boxtopBG.gif" width="734"></td>
-              <td width="18"><img src="images/boxtoprightcorner.gif" alt="" height="13" width="18"></td>
-            </tr>
-            <tr>
-              <td background="images/boxleftBG.gif"></td>
-              <td><table border="0" cellpadding="0" cellspacing="0" align="center" width="98%">
-                  <tbody><tr>
-                    <td colspan="2" height="4"></td>
-                  </tr>
-                  <tr>
-                    <td height="18"><table border="0" cellpadding="0" cellspacing="0" width="100%">
-                      <tbody><tr>
-                        <td colspan="3" class="smalltextgrey" width="378">
-						</td>
-                      </tr>
-                    </tbody></table></td>
-                  </tr>
-                  <tr>
-                    <td>
-					<table class="GreenBox" border="0" cellpadding="0" cellspacing="0" align="center" width="300">
-                      <tbody>
-					  <tr>
-                        <form name="form1" id="form1" method="post" onSubmit="return memloginvalidate()">
-                          <td><table bgcolor="#FFFFFF" border="0" cellpadding="3" cellspacing="1" width="100%">
-                              <tbody><tr>
-                                <td colspan="3" class="smalltextgrey">&nbsp;</td>
-                              </tr>
-                              <tr>
-                                <td colspan="3" class="smalltextgrey">
-								<div class="headtext13" align="center"><strong>User Login Area </strong></div></td>
-                              </tr>
-                              <tr>
-                                <td colspan="3" height="10">
-								<font color="#FF0000" style="font-size:12px;">
-								<?php echo e($error); ?>
-								</font>
-								</td>
-                                </tr>
-                              <tr>
-                                <td width="115">&nbsp;&nbsp;&nbsp;&nbsp;<label for="txtusername" style="font-size:12px;">User Name</label></td>
-                                <td width="3">:</td>
-                                <td width="160">
-								<input name="txtusername" class="forminput" id="txtusername" maxlength="20" type="text"></td>
-                              </tr>
-                              <tr>
-                                <td>&nbsp;&nbsp;&nbsp;&nbsp;<label for="txtpassword" style="font-size:12px;">Password</label></td>
-                                <td>:</td>
-                                <td><input name="txtpassword" class="forminput" id="txtpassword" maxlength="20" type="password">
-								  <label style="font-size:11px;"><input type="checkbox" onclick="document.getElementById('txtpassword').type = this.checked ? 'text' : 'password';"> Show</label></td>
-                              </tr>
-								</td>
-                              </tr>
-                              <tr>
-                                <td>&nbsp;</td>
-                                <td>&nbsp;</td>
-                                <td><input name="Submit" class="green-button" value="Login Now" type="submit" style="padding:5px 10px;font-weight:bold;"></td>
-                              </tr>
-                          </tbody>
-						  </table>
-						  </form>
-						  </td>                    
-                      </tr>
-                    </tbody>
-					</table>
-					</td>
-                  </tr>
-                  <tr>
-                    <td>&nbsp;</td>
-                  </tr>
-              </tbody></table>
-			 </td>
-              <td background="images/boxrightBG.gif">
-			  </td>
-            </tr>
-			<tr>
-              <td width="18"><img src="images/boxbtmleftcorner.gif" alt="" height="12" width="18"></td>
-              <td background="images/boxbtmBG.gif" width="734"></td>
-              <td width="18"><img src="images/boxbtmrightcorner.gif" alt="" height="12" width="18"></td>
-            </tr>
-          </tbody>
-		  </table>
-          <br>
-          <br>
-		  </td>
-      </tr>
-      <tr>
-        <td><table border="0" cellpadding="0" cellspacing="0" align="center" width="780">
-  <tbody><tr>
-    <td bgcolor="#2284d5" height="40" width="476">&nbsp;</td>
-    <td bgcolor="#2284d5" width="304"><div align="right"></div></td>
-  </tr>
-</tbody></table>
-</td>
-      </tr>
-    </tbody>
-	</table>
-	</td>
-  </tr>
-</tbody>
-</table>
-</td>
-</tr>
-</tbody>
-</table>
+<div class="cp-page">
+	<header class="cp-header">
+		<img src="images/trheader.jpg" alt="Chronopost">
+	</header>
+	<div class="cp-accent" aria-hidden="true"></div>
+
+	<main id="cp-main" tabindex="-1" class="cp-main">
+		<div class="cp-narrow">
+			<section class="cp-panel" aria-labelledby="login-heading">
+				<h1 class="cp-title" id="login-heading">Customer login</h1>
+
+				<?php if ($error !== ''): ?>
+				<div class="cp-alert cp-alert-error" role="alert"><?php echo e($error); ?></div>
+				<?php endif; ?>
+
+				<form name="form1" id="form1" method="post" onSubmit="return memloginvalidate()">
+					<div class="cp-field">
+						<label for="txtusername">User name</label>
+						<input name="txtusername" class="forminput" id="txtusername" maxlength="20" type="text" required>
+					</div>
+					<div class="cp-field">
+						<label for="txtpassword">Password</label>
+						<input name="txtpassword" class="forminput" id="txtpassword" maxlength="20" type="password" required>
+						<label class="cp-field-hint"><input type="checkbox" onclick="document.getElementById('txtpassword').type = this.checked ? 'text' : 'password';"> Show password</label>
+					</div>
+					<div class="cp-form-actions">
+						<input name="Submit" class="green-button" value="Login Now" type="submit">
+						<a href="addNewUser.php" class="cp-inline-link">Create an account</a>
+						<a href="index.php" class="cp-inline-link">Return to main page</a>
+					</div>
+				</form>
+			</section>
+		</div>
+	</main>
+
+	<footer class="cp-footer">
+		<p>Chronopost / Online Parcel Tracker: restored 2018 UTM diploma project.</p>
+	</footer>
+</div>
 </body>
 </html>
-<span id="cp-main" tabindex="-1"></span>
