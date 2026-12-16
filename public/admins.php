@@ -24,6 +24,7 @@ $counts = array(
 </head>
 <body>
 <?php include("headerParcel.php"); ?>
+<main id="cp-main" tabindex="-1">
 <div class="cp-main">
 	<h1 class="cp-title">Overview</h1>
 
@@ -77,9 +78,9 @@ $counts = array(
 		</section>
 	</div>
 </div>
-</main>
 <footer class="cp-footer">
 	<p>Chronopost / Online Parcel Tracker: restored 2018 UTM diploma project.</p>
 </footer>
+</main>
 </body>
 </html>
