@@ -12,7 +12,36 @@ Rendered evidence: TRUE for layout, viewport and accessible-name checks (headles
 
 ## Findings
 
-Status after implementation (2026-12-16). Measurements from `scripts/ui-measure.js`; final evidence in `%LOCALAPPDATA%\Chronopost\evidence\ui-v110-final`.
+Status after implementation (2026-12-16). Measurements from `scripts/ui-measure.js`; final evidence in `%LOCALAPPDATA%\Chronopost\evidence\ui-final-v110`.
+
+Final measurement (2026-12-16, `ui-final-v110`): **27 routes x 6 widths (320/390/768/1280/1440/1920) = 162 combinations, 162 measured**. Aggregated across all combinations: **0 pages with horizontal overflow, 0 unnamed form controls, 0 controls under 24x24 CSS px (after the inline exception check found none exempt), 0 text-contrast failures, 0 non-text (control boundary) contrast failures, 0 clipped elements**. The contrast algorithm passes 7/7 self-test fixtures, including transparent and layered backgrounds. The keyboard pass on six representative pages found the skip link first in tab order, its activation landing at the start of the main content in view, and every focused control visible with a 3px outline.
+
+Coverage reconciliation: `public/` holds 46 PHP entry pages plus include-only files. 27 routes are measured (5 public, 20 officer-only, 2 courier, 1 customer). Excluded, with reasons recorded in the harness `excluded` list: the POST-only dispatcher, 9 success/confirmation pages (reached in the browser journeys), the unreferenced 2018 template, and include-only components. The earlier "115/115" figure was 23 routes x 5 widths; it is superseded by 162/162 at six widths.
+
+Known limits: screen-reader output (4.1.3), real touch interaction and real-user testing remain UNMEASURED; the text-contrast pass covers every rendered text node's computed style but cannot see text painted by background images (none are used behind text).
+
+Resize and zoom (2026-12-16): 400% zoom (320 CSS px viewport) and 200% zoom (640 CSS px viewport) show 0 horizontal overflow and 0 clipped elements on home, tracking form, tracking result and both logins; text-only doubling of the root font size also shows 0 overflow. An earlier probe that multiplied font sizes on every element reported large overflow; that was a compounding artifact of the method (each ancestor doubled its descendants again), not an application defect.
+
+## Independent review disposition (2026-12-16)
+
+An independent reviewer agent inspected the branch. Its first report described an intermediate worktree, but these findings were genuine and have been addressed:
+
+| Finding | Severity | Resolution |
+|---|---|---|
+| Duplicate `id="cp-main"` on pages including the shared header | High | FIXED: one target, provided by the header as a real `<main>` landmark |
+| No main landmark on legacy pages (td-based target) | High | FIXED: header opens `<main id="cp-main">`, pages close it; the overview page's own wrapper is a div |
+| `table.cp-table` used by zero pages | High | FIXED: the office list now uses `.cp-table` inside `.cp-table-wrap`, with `<th>`, `<caption>` and an empty state |
+| 9 pages titled with the 2018 generic title | High | FIXED: each has a descriptive title |
+| Courier nav reduced versus the old header | Medium | FIXED: couriers see List/update and Add |
+| Meta charset ISO-8859-1 while output is UTF-8 | Medium | FIXED: all pages declare UTF-8 |
+| Focus ring 2.33:1 on white | Medium | FIXED: `--cp-focus` is now #b85a00 (4.67:1) |
+| Homepage kept 2018 marketing copy and logos | Low | FIXED: tracking is the hero; promo text and logos removed; attribution line added |
+| Unused components (`cp-btn`, `cp-fieldset`, `cp-alert-info`) | Low | FIXED: removed; `cp-alert-success` and `cp-visually-hidden` are now used |
+| Misleading unused Office select on staff login | Medium | FIXED: removed (the auth functions never read it) |
+| Customer list page used the customer header | Medium | FIXED: it is an officer page and now uses the officer header |
+| Public tracking dropped `pComment` | Medium | ACCEPTED: the shipment comment is free text from staff; keeping it would disclose arbitrary text publicly (see the privacy decision below). The value remains visible to signed-in staff. |
+
+Not changed, with reasons: customer login keeps its own simple page (the customer landing is the tracking page, which has the shell); text sizes are 13px body / 12px data by policy (readable at 200% zoom, which reflows cleanly); the 2018 table-based layout remains on pages outside the redesigned set, which is the documented scope.
 
 | ID | Rule | Framework | Surface / state | Observation | Evidence | Severity | Confidence | Disposition |
 |---|---|---|---|---|---|---|---|---|

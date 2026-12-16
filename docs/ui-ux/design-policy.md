@@ -28,8 +28,8 @@ Rules: every hue carries meaning (UI-2); no state is communicated by colour alon
 ## Typography
 
 - Family: Verdana, Arial, Helvetica, sans-serif (2018 choice kept; no external fonts).
-- Three sizes only (UI-1): page title 18px, section 14px, body 12px; table data may be 11-12px (the 2018 density).
-- Labels smaller than the data they label (Tognazzini Readability).
+- Scale (UI-1: three steps plus the dense data size): page title 18px, section 14px, body 13px (raised from the 2018 11-12px), table data 12px (the 2018 density is kept only inside data tables), line height 1.45.
+- Labels are never larger than the data they label (Tognazzini Readability).
 
 ## Spacing
 
@@ -37,10 +37,12 @@ Rules: every hue carries meaning (UI-2); no state is communicated by colour alon
 
 ## Layout
 
-- Fluid container: `max-width: 960px`, `width: 100%`, centred, with 16px page gutters.
+- Fluid container: `max-width: 960px`, `width: 100%`, centred, with 16px page gutters; authenticated shell `max-width: 1040px`.
+- Public pages use one shell (`.cp-page`): compact brand header, yellow accent rule, main region, footer.
+- Authenticated pages share one header component (`headerParcel.php`): compact brand bar with account actions and a role-aware banded navigation (Overview, Shipments, Reports, Manage; courier sees only its workflow).
 - No fixed-width element may force horizontal page scrolling at 320px (WCAG 1.4.10).
 - Tables of shipment data stay semantic `<table>`; wide tables scroll horizontally inside a labelled wrapper, never the page.
-- The 2018 boxed-frame look is kept with CSS (rounded box on the navy ground), not with fixed pixel tables.
+- Presentation-only tables are replaced by semantic HTML and CSS layout on the pages redesigned in v1.1.0 (homepage, tracking, logins, overview). Pages not redesigned keep their 2018 tables and receive the responsive CSS layer.
 
 ## Buttons and controls
 
