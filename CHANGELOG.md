@@ -52,6 +52,13 @@ All notable changes to this restored project. The 2018 original had no changelog
 - Router returns 404 for a null byte in the path instead of a 500.
 - Removed deprecated `mt_srand()` calls, dead code in `courierParcelList.php`/`loginParcel.php`, meaningless `GROUP BY` clauses, and an unclosed table cell.
 
+### Changed (UI/UX and accessibility)
+- Every page titled "Admin" now has a descriptive title ("Chronopost - Shipment List" etc.).
+- Decorative images carry `alt=""`; the delivery button asks for confirmation before submitting.
+- Login forms gained a password visibility toggle.
+- Fixed a stray debug echo in `searchParcelCourier.php`.
+- Product, architecture and agent-governance documents added: `PRD.md`, `ARCHITECTURE.md`, `ARCHITECTURE-ESSENTIALS.md`, `AGENTS.md`, `CLAUDE.md`.
+
 ### Security
 - Removed hardcoded Gmail SMTP credentials from `helper.php`.
 - Removed the 2018 authentication bypass (the `$password = ''` assignment and hardcoded staff/dispatch logins).
