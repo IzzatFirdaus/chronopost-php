@@ -45,6 +45,26 @@ Customer pages:
 
 Courier (dispatch) login shares `loginParcel.php`.
 
+## Frontend showcase
+
+The following generated presentation composites provide a quick visual overview of the restored public and authenticated interface areas. They are illustrative portfolio graphics, **not direct browser captures or evidence of live runtime behaviour**; some labels and sample records may be stylised. Refer to the application source and testing documentation for implementation and verification details.
+
+### Public pages
+
+![Chronopost public frontend pages: homepage, staff/courier login, customer login and parcel tracking](docs/screenshots/chronopost-public-pages.webp)
+
+### Staff dashboard and forms
+
+![Chronopost staff dashboard, add shipment, add user and change password pages](docs/screenshots/chronopost-staff-dashboard.webp)
+
+### Management pages
+
+![Chronopost management pages for offices, managers, couriers and customers](docs/screenshots/chronopost-management-pages.webp)
+
+### Shipment operations and reports
+
+![Chronopost shipment search, updates, history, delivered shipments and reports](docs/screenshots/chronopost-shipment-operations.webp)
+
 See [RESTORATION.md](RESTORATION.md) for what is original, repaired or reconstructed.
 
 ## Installation
