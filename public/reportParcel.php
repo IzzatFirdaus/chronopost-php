@@ -24,6 +24,7 @@ isUser();
 <body>
 <?php include("headerParcel.php"); ?>
 <main id="cp-main" tabindex="-1">
+<h1 class="cp-title" style="margin:8px 0;">Report</h1>
 <table border="0" cellpadding="0" cellspacing="0" align="center" width="780">
   <tbody><tr>
     <td width="780">
