@@ -14,9 +14,9 @@ Rendered evidence: TRUE for layout, viewport and accessible-name checks (headles
 
 Status after implementation (2026-12-16). Measurements from `scripts/ui-measure.js`; final evidence in `%LOCALAPPDATA%\Chronopost\evidence\ui-final-v110`.
 
-Final measurement (2026-12-16, `ui-final-v110`): **27 routes x 6 widths (320/390/768/1280/1440/1920) = 162 combinations, 162 measured**. Aggregated across all combinations: **0 pages with horizontal overflow, 0 unnamed form controls, 0 controls under 24x24 CSS px (after the inline exception check found none exempt), 0 text-contrast failures, 0 non-text (control boundary) contrast failures, 0 clipped elements**. The contrast algorithm passes 7/7 self-test fixtures, including transparent and layered backgrounds. The keyboard pass on six representative pages found the skip link first in tab order, its activation landing at the start of the main content in view, and every focused control visible with a 3px outline.
+Final measurement (2026-12-16, `ui-final-v110-r2`): **29 routes x 6 widths (320/390/768/1280/1440/1920) = 174 combinations, 174 measured**. Aggregated across all combinations: **0 pages with horizontal overflow, 0 unnamed form controls, 0 controls under 24x24 CSS px (after the inline exception check found none exempt), 0 text-contrast failures, 0 non-text (control boundary) contrast failures, 0 clipped elements**. The contrast algorithm passes 7/7 self-test fixtures, including transparent and layered backgrounds. The keyboard pass found the skip link first in tab order, its activation landing on the main landmark with the start of content in view, and every focused control visible with a 3px outline.
 
-Coverage reconciliation: `public/` holds 46 PHP entry pages plus include-only files. 27 routes are measured (5 public, 20 officer-only, 2 courier, 1 customer). Excluded, with reasons recorded in the harness `excluded` list: the POST-only dispatcher, 9 success/confirmation pages (reached in the browser journeys), the unreferenced 2018 template, and include-only components. The earlier "115/115" figure was 23 routes x 5 widths; it is superseded by 162/162 at six widths.
+Coverage reconciliation: `public/` holds 46 PHP entry pages plus include-only files. 29 routes are measured (5 public, 21 officer-only, 2 courier, 1 customer). Excluded, with reasons recorded in the harness `excluded` list: the POST-only dispatcher, the 7 success/confirmation pages (reached in the browser journeys), the unreferenced 2018 template, and include-only components. Earlier figures are superseded: "115/115" was 23 routes x 5 widths; the first six-width run was 27 routes (162).
 
 Known limits: screen-reader output (4.1.3), real touch interaction and real-user testing remain UNMEASURED; the text-contrast pass covers every rendered text node's computed style but cannot see text painted by background images (none are used behind text).
 
@@ -42,6 +42,27 @@ An independent reviewer agent inspected the branch. Its first report described a
 | Public tracking dropped `pComment` | Medium | ACCEPTED: the shipment comment is free text from staff; keeping it would disclose arbitrary text publicly (see the privacy decision below). The value remains visible to signed-in staff. |
 
 Not changed, with reasons: customer login keeps its own simple page (the customer landing is the tracking page, which has the shell); text sizes are 13px body / 12px data by policy (readable at 200% zoom, which reflows cleanly); the 2018 table-based layout remains on pages outside the redesigned set, which is the documented scope.
+
+## Second independent review (2026-12-16)
+
+The reviewer inspected the pre-fix tree; each finding below was re-checked against the current code.
+
+| Finding | Severity | Resolution |
+|---|---|---|
+| Masking failed open: a one-token name or comma-less address was shown whole | High | FIXED: masking always redacts (`lib3.php`); unit-tested with one-token, empty and padded inputs |
+| Coverage not honest (searchParcelCourier, successParcel, trackParcelResult missing; wrong counts) | High | FIXED: search-results and success-page routes added (29 routes now); the exclusion list states 7 success pages; the audit text was corrected |
+| Staff nav rendered to anonymous visitors | Medium | FIXED: nav renders only with a session; anonymous visitors see Staff login and Home |
+| No h1/h2 on list and edit pages | Medium | FIXED: each page's existing title text is now an h1; the parcel form groups are h2 |
+| `<main>` never closed on addParcelCourier/addParcelOffice | Medium | FIXED: both pages close it (and their body) |
+| Harness did not fail on fixture failure or login failure | Medium | FIXED: both abort the run |
+| Keyboard check did not verify the skip target | Medium | FIXED: it now asserts focus lands on the main landmark; final run: onMain true on every tested page |
+| Parcel form still reads as a 2018 table interior | Medium | PARTIAL: title and groups are now real headings inside a clean panel; the field grid remains a table (labels bound, controls styled). A div-based field layout is the next step if the owner wants it |
+| `backdrop()` opacity compounding and `'transparent'` parsing | Low | FIXED: opacity compounds per ancestor, `'transparent'` parses as alpha 0, and translucent ancestors are flagged for manual review |
+| Office select on the staff login | Low | FIXED earlier: removed |
+| `extract($parcel)` after other variables | Low | FIXED: `EXTR_SKIP` |
+| Narrowed A3 assertion | Low | JUSTIFIED and strengthened: the assertion now also checks the sender's full name and address; the city word alone is not PII because history office names contain it |
+
+Rendered results after these fixes: 29 routes x 6 widths = 174/174 measured, 0 overflow, 0 unnamed controls, 0 targets under 24px, 0 text-contrast failures, 0 control-boundary contrast failures, 0 clipped elements; contrast fixtures 7/7; journeys 41/41; static 29/29; auth 25/25.
 
 | ID | Rule | Framework | Surface / state | Observation | Evidence | Severity | Confidence | Disposition |
 |---|---|---|---|---|---|---|---|---|

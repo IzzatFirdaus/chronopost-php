@@ -38,7 +38,11 @@ Substantial presentation-layer redesign on `feature/1.1.0-ui-ux`, authorised by 
 - PHP lint 0 errors; static 29/29; auth 25/25; browser journeys 41/41; Composer validate (warnings only) and audit clean; final rendered measurement 162/162 combinations clean with contrast fixtures 7/7.
 - Journey A3's PII assertion was made precise (names the sensitive strings) because history office names are not PII; it was not weakened.
 
-### Review follow-up (independent agent)
+### Review follow-up (independent agents, two rounds)
+- Fail-open masking fixed: one-token names and comma-less addresses are now redacted, never returned whole.
+- Staff navigation renders only for signed-in sessions; anonymous visitors see Staff login and Home.
+- Real headings on list/edit pages and on the parcel form groups; `<main>` closed on every page.
+- The measurement harness now aborts on fixture or login failure, asserts the skip target is the main landmark, compounds ancestor opacity correctly, parses `transparent`, and covers 29 routes x 6 widths = 174/174 combinations with an honest exclusion list.
 - One `<main>` landmark per page: the shared header opens it, legacy pages close it; duplicate `cp-main` ids removed.
 - Office list rebuilt on the `.cp-table` component (`<th>`, caption, empty state, scroll wrapper, no hover script).
 - Success pages use the `cp-alert-success` component; unused components removed.
