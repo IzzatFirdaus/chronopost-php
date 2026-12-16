@@ -2,6 +2,30 @@
 
 All notable changes to this restored project. The 2018 original had no changelog; entries start from the 2026 restoration.
 
+## [1.1.0] - 2026-12-16
+
+UI/UX modernisation, accessibility and design-governance release.
+
+### Added
+- `docs/ui-ux/`: `source-review.md` (framework provenance and source-currency findings), `design-policy.md` (Chronopost's own design system) and `audit-report.md` (M4 product audit with the WCAG 2.2 AA overlay, findings register and accessibility matrix).
+- `public/css/ui.css`: one design-token layer (colour, spacing, focus ring, target sizes, responsive rules) on top of the historical stylesheets.
+- `scripts/ui-measure.js`: rendered measurement of horizontal overflow, unnamed form controls and sampled text contrast at 320/390/768/1280px (headless Chromium via the installed Playwright library).
+- Skip-to-content link on every page, as the first focusable element.
+
+### Changed
+- All 34 full-page documents now carry `lang="en"` and a viewport meta tag, so mobile browsers render at device width.
+- Responsive layout: the fixed 900px table frame now reflows; measured horizontal page overflow went from 580/510/132px (320/390/768) to **0px at every width** on the measured pages.
+- Accessible names for every form control on the forms audited (tracking, both logins, registration): real `<label for>` elements, a visually hidden label where the visible text sits outside the cell.
+- Every control reaches the WCAG 2.5.8 24x24 CSS px minimum target; focus is visible everywhere (3px `:focus-visible` outline).
+- An empty, nameless `<a>` removed from the officer header, and its unbalanced table cell repaired.
+
+### Fixed
+- Homepage never loaded `mystyle.css`, so it had none of the shared styles; it now loads `aalpha.css` plus the new `ui.css`.
+- Long words no longer force a ~400px minimum table width at 320px (`overflow-wrap: anywhere` under 480px).
+
+### Documentation
+- `PRD.md` §14-16 updated for the v1.1.0 UI/UX scope; `ARCHITECTURE.md` records the UI layer; `ARCHITECTURE-ESSENTIALS.md` and `AGENTS.md` carry the accessibility verification requirements.
+
 ## [Unreleased] - 2026 restoration
 
 ### Added
