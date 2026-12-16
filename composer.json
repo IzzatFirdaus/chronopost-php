@@ -1,0 +1,8 @@
+{
+    "name": "izzat/parcel",
+    "description": "Restored 2018 Online Parcel Tracker (Chronopost), PHP 8 compatible",
+    "require": {
+        "php": ">=8.2",
+        "phpmailer/phpmailer": "^7.5"
+    }
+}

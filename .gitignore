@@ -1,0 +1,35 @@
+# Local configuration and secrets
+.mcp.json
+config.php
+*.local.php
+.env
+
+# Historical material: original archives, private SQL dumps, personal documents.
+# Kept on disk under historical/ but never committed.
+/historical/
+
+# Composer dependencies
+/vendor/
+
+# Historical database dumps (contain personal data; never commit)
+database/*.sql.dump
+*.dump.sql
+
+# IDE and OS noise
+.idea/
+.DS_Store
+Thumbs.db
+
+# Composer artifacts
+/vendor/bin/php-cs-fixer
+.php-cs-fixer.cache
+
+# Logs and temporary files
+*.log
+*notifications.log
+tmp/
+*.tmp
+
+# Local database files
+*.sqlite
+*.db
