@@ -39,10 +39,11 @@ function record(step, ok, detail) {
   await page.waitForLoadState();
   const trackBody = await page.content();
   // Public tracking is masked: the status shows, but full names, contact details and the
-  // rest of the addresses do not.
+  // rest of the addresses do not. (History office names such as "Putrajaya Office" are
+  // shipment locations, not PII, so the assertion names the actual sensitive strings.)
   const valid = trackBody.includes('Ahmad ...') && !trackBody.includes('Ahmad Bin Ali')
     && !trackBody.includes('0121112222') && !trackBody.includes('ahmad@example.com')
-    && !trackBody.includes('Putrajaya');
+    && !trackBody.includes('No 3 Jalan Penerima, Putrajaya');
   record('A3 valid tracking shows parcel with masked PII', valid);
   await shot('02-tracking-result');
 
